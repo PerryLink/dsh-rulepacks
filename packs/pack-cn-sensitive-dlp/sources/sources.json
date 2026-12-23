@@ -1,0 +1,56 @@
+{
+  "sources": [
+    {
+      "sourceId": "cn-state-secrets-law-2024",
+      "document": "《中华人民共和国保守国家秘密法》（2024年修订）",
+      "number": "主席令第20号",
+      "docType": "national_law",
+      "copyrightTier": "public_domain",
+      "effectiveFrom": "2024-05-01",
+      "effectiveTo": null,
+      "reviewCycleDays": 365,
+      "lastVerifiedAt": "2026-12-23",
+      "supersedes": [],
+      "officialUrl": null
+    },
+    {
+      "sourceId": "cn-pipl-2021",
+      "document": "《中华人民共和国个人信息保护法》",
+      "number": "主席令第91号",
+      "docType": "national_law",
+      "copyrightTier": "public_domain",
+      "effectiveFrom": "2021-11-01",
+      "effectiveTo": null,
+      "reviewCycleDays": 365,
+      "lastVerifiedAt": "2026-12-23",
+      "supersedes": [],
+      "officialUrl": null
+    },
+    {
+      "sourceId": "cn-dsl-2021",
+      "document": "《中华人民共和国数据安全法》",
+      "number": "主席令第84号",
+      "docType": "national_law",
+      "copyrightTier": "public_domain",
+      "effectiveFrom": "2021-09-01",
+      "effectiveTo": null,
+      "reviewCycleDays": 365,
+      "lastVerifiedAt": "2026-12-23",
+      "supersedes": [],
+      "officialUrl": null
+    },
+    {
+      "sourceId": "cn-gbt-35273-2020",
+      "document": "《信息安全技术 个人信息安全规范》",
+      "number": "GB/T 35273—2020",
+      "docType": "recommended_gb",
+      "copyrightTier": "metadata_only",
+      "effectiveFrom": "2020-10-01",
+      "effectiveTo": null,
+      "reviewCycleDays": 365,
+      "lastVerifiedAt": "2026-12-23",
+      "supersedes": [],
+      "officialUrl": null
+    }
+  ]
+}

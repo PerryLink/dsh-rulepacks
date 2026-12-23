@@ -1,0 +1,7 @@
+{
+  "caseId": "tt-exc-001",
+  "archetype": "ASSIGNMENT",
+  "params": { "isDomesticOnly": true },
+  "description": "纯境内交易跳过 TT-020 跨境技术出口前置登记规则",
+  "expectedSuppressedRuleIds": ["TT-020"]
+}

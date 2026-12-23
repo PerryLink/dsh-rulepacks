@@ -1,0 +1,23 @@
+{
+  "synthetic": true,
+  "fixtureId": "nsfc-exc-unsupported-docx-and-skip-identity",
+  "description": "Synthetic exception fixture: verifies honest degradation to SKIPPED_UNSUPPORTED when host lacks docx_properties (NF-005..NF-008) and structured exceptionLogic skip when skipIdentityHintChecks=true (NF-002..NF-004).",
+  "hostCapabilities": [],
+  "params": {
+    "authorNames": ["示例申请人甲"],
+    "skipIdentityHintChecks": true
+  },
+  "input": {
+    "fileRole": "nsfc-application-docx",
+    "lines": [
+      "示例申请人甲在跳过身份提示模式下不应触发 NF-002。"
+    ]
+  },
+  "expectedStatuses": [
+    { "ruleId": "NF-002", "status": "skipped_by_exception" },
+    { "ruleId": "NF-005", "status": "SKIPPED_UNSUPPORTED", "missingCapability": "docx_properties" },
+    { "ruleId": "NF-006", "status": "SKIPPED_UNSUPPORTED", "missingCapability": "docx_properties" },
+    { "ruleId": "NF-007", "status": "SKIPPED_UNSUPPORTED", "missingCapability": "docx_properties" },
+    { "ruleId": "NF-008", "status": "SKIPPED_UNSUPPORTED", "missingCapability": "docx_properties" }
+  ]
+}

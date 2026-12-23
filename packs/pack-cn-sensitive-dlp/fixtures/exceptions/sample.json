@@ -1,0 +1,7 @@
+{
+  "caseId": "dlp-exc-001",
+  "description": "启用 allowSyntheticFixtures 例外时跳过合成身份证号告警",
+  "params": { "allowSyntheticFixtures": true },
+  "inputText": "测试样本证件号：11010519491231002X",
+  "expectedSuppressedRuleIds": ["DLP-002"]
+}

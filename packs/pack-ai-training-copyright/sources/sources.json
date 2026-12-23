@@ -1,0 +1,95 @@
+{
+  "sources": [
+    {
+      "sourceId": "cn-copyright-law-2020",
+      "document": "《中华人民共和国著作权法》（2020年修正）",
+      "number": "主席令第62号",
+      "docType": "national_law",
+      "copyrightTier": "public_domain",
+      "effectiveFrom": "2021-06-01",
+      "effectiveTo": null,
+      "reviewCycleDays": 365,
+      "lastVerifiedAt": "2026-12-23",
+      "supersedes": [],
+      "officialUrl": null
+    },
+    {
+      "sourceId": "cn-genai-measures-2023",
+      "document": "《生成式人工智能服务管理暂行办法》",
+      "number": "七部门令第15号",
+      "docType": "departmental_rule",
+      "copyrightTier": "public_domain",
+      "effectiveFrom": "2023-08-15",
+      "effectiveTo": null,
+      "reviewCycleDays": 365,
+      "lastVerifiedAt": "2026-12-23",
+      "supersedes": [],
+      "officialUrl": null
+    },
+    {
+      "sourceId": "cn-ai-labeling-2025",
+      "document": "《人工智能生成合成内容标识办法》",
+      "number": "四部门联合发布（2025年9月1日施行）",
+      "docType": "departmental_rule",
+      "copyrightTier": "public_domain",
+      "effectiveFrom": "2025-09-01",
+      "effectiveTo": null,
+      "reviewCycleDays": 365,
+      "lastVerifiedAt": "2026-12-23",
+      "supersedes": [],
+      "officialUrl": null
+    },
+    {
+      "sourceId": "cn-civil-code-personality-2020",
+      "document": "《中华人民共和国民法典》（人格权编）",
+      "number": "主席令第45号",
+      "docType": "national_law",
+      "copyrightTier": "public_domain",
+      "effectiveFrom": "2021-01-01",
+      "effectiveTo": null,
+      "reviewCycleDays": 365,
+      "lastVerifiedAt": "2026-12-23",
+      "supersedes": [],
+      "officialUrl": null
+    },
+    {
+      "sourceId": "cn-tc260-003",
+      "document": "《生成式人工智能服务安全基本要求》",
+      "number": "TC260-003",
+      "docType": "industry_standard",
+      "copyrightTier": "metadata_only",
+      "effectiveFrom": "2024-02-29",
+      "effectiveTo": null,
+      "reviewCycleDays": 365,
+      "lastVerifiedAt": "2026-12-23",
+      "supersedes": [],
+      "officialUrl": null
+    },
+    {
+      "sourceId": "cn-gb-45438-2025",
+      "document": "《网络安全技术 人工智能生成合成内容标识方法》",
+      "number": "GB 45438—2025",
+      "docType": "recommended_gb",
+      "copyrightTier": "metadata_only",
+      "effectiveFrom": "2025-09-01",
+      "effectiveTo": null,
+      "reviewCycleDays": 365,
+      "lastVerifiedAt": "2026-12-23",
+      "supersedes": [],
+      "officialUrl": null
+    },
+    {
+      "sourceId": "eu-ai-act-2024-1689",
+      "document": "Regulation (EU) 2024/1689 (EU AI Act) Article 53(1)(d)",
+      "number": "Regulation (EU) 2024/1689",
+      "docType": "international_regulation",
+      "copyrightTier": "public_domain",
+      "effectiveFrom": "2025-08-02",
+      "effectiveTo": null,
+      "reviewCycleDays": 365,
+      "lastVerifiedAt": "2026-12-23",
+      "supersedes": [],
+      "officialUrl": null
+    }
+  ]
+}

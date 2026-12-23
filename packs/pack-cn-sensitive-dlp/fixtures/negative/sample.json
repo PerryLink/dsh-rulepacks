@@ -1,0 +1,6 @@
+{
+  "caseId": "dlp-neg-001",
+  "description": "纯公开技术说明，无涉敏内容",
+  "inputText": "本模块基于本地确定性规则运行，默认不发起任何网络连接。",
+  "expectedRuleIds": []
+}

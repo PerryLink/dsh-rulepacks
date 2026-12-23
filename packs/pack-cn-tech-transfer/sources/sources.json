@@ -1,0 +1,82 @@
+{
+  "sources": [
+    {
+      "sourceId": "cn-civil-code-2020",
+      "document": "《中华人民共和国民法典》（合同编·第二十章 技术合同）",
+      "number": "主席令第45号",
+      "docType": "national_law",
+      "copyrightTier": "public_domain",
+      "effectiveFrom": "2021-01-01",
+      "effectiveTo": null,
+      "reviewCycleDays": 365,
+      "lastVerifiedAt": "2026-12-23",
+      "supersedes": [],
+      "officialUrl": null
+    },
+    {
+      "sourceId": "cn-tech-transfer-law-2015",
+      "document": "《中华人民共和国促进科技成果转化法》（2015年修正）",
+      "number": "主席令第32号",
+      "docType": "national_law",
+      "copyrightTier": "public_domain",
+      "effectiveFrom": "2015-10-01",
+      "effectiveTo": null,
+      "reviewCycleDays": 365,
+      "lastVerifiedAt": "2026-12-23",
+      "supersedes": [],
+      "officialUrl": null
+    },
+    {
+      "sourceId": "cn-st-progress-law-2021",
+      "document": "《中华人民共和国科学技术进步法》（2021年修订）",
+      "number": "主席令第103号",
+      "docType": "national_law",
+      "copyrightTier": "public_domain",
+      "effectiveFrom": "2022-01-01",
+      "effectiveTo": null,
+      "reviewCycleDays": 365,
+      "lastVerifiedAt": "2026-12-23",
+      "supersedes": [],
+      "officialUrl": null
+    },
+    {
+      "sourceId": "cn-aucl-2025",
+      "document": "《中华人民共和国反不正当竞争法》（2025年修订）",
+      "number": "2025年修订",
+      "docType": "national_law",
+      "copyrightTier": "public_domain",
+      "effectiveFrom": "2025-10-15",
+      "effectiveTo": null,
+      "reviewCycleDays": 365,
+      "lastVerifiedAt": "2026-12-23",
+      "supersedes": [],
+      "officialUrl": null
+    },
+    {
+      "sourceId": "cn-caishui-2016-36",
+      "document": "《财政部 国家税务总局关于全面推开营业税改征增值税试点的通知》（附件3 跨境与技术转让免税）",
+      "number": "财税〔2016〕36号",
+      "docType": "departmental_rule",
+      "copyrightTier": "public_domain",
+      "effectiveFrom": "2016-05-01",
+      "effectiveTo": null,
+      "reviewCycleDays": 365,
+      "lastVerifiedAt": "2026-12-23",
+      "supersedes": [],
+      "officialUrl": null
+    },
+    {
+      "sourceId": "cn-mofcom-most-2026-48",
+      "document": "《商务部 科技部公告2026年第48号（部分领域技术出口临时前置登记安排）》",
+      "number": "商务部 科技部公告2026年第48号",
+      "docType": "departmental_rule",
+      "copyrightTier": "public_domain",
+      "effectiveFrom": "2026-10-16",
+      "effectiveTo": null,
+      "reviewCycleDays": 180,
+      "lastVerifiedAt": "2026-12-23",
+      "supersedes": [],
+      "officialUrl": null
+    }
+  ]
+}

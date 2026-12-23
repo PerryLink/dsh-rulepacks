@@ -1,0 +1,22 @@
+{
+  "synthetic": true,
+  "fixtureId": "nsfc-neg-clean-draft-with-advisor",
+  "description": "Synthetic negative fixture: satisfies configured required sections (NF-011), includes required advisor disclosure (NF-014), and triggers zero secret-term or length violations.",
+  "params": {
+    "require": ["一、立项依据与研究内容", "二、研究基础与工作条件"],
+    "advisorNames": ["示例导师乙"],
+    "requireMention": true,
+    "secretTerms": ["SYNTHETIC_INTERNAL_MARKER"],
+    "maxChars": 2000
+  },
+  "input": {
+    "fileRole": "nsfc-application-draft",
+    "lines": [
+      "一、立项依据与研究内容",
+      "本合成测试样例用于验证形式核查负例边界。",
+      "二、研究基础与工作条件",
+      "研究生阶段导师：示例导师乙（按当年指南如实填报）。"
+    ]
+  },
+  "expectedFindings": []
+}

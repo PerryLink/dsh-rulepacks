@@ -1,0 +1,6 @@
+{
+  "caseId": "dlp-pos-001",
+  "description": "命中绝密标识与手机号的合成脱敏测试样本",
+  "inputText": "文件密级：秘密★10年\n联系人：张某 13800138000",
+  "expectedRuleIds": ["DLP-001", "DLP-004"]
+}

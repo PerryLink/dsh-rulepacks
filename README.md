@@ -15,14 +15,18 @@ dsh-rulepacks/
 │   └── validate-pack.mjs               # 零依赖静态门禁（RF-008 ~ RF-010 + SHA-256 核验）
 └── packs/
     ├── pack-cn-nsfc-form/              # P0 样板 #1：国自然基金申请书形式核查（国务院令第796号）
-    └── pack-cn-archive/                # P0 样板 #2：文书类电子档案归档核查（772号令 + DA/T 22 / DA/T 70）
+    ├── pack-cn-archive/                # P0 样板 #2：文书类电子档案归档核查（772号令 + DA/T 22 / DA/T 70）
+    ├── pack-cn-sensitive-dlp/          # 敏感信息本地自检（12 条规则，含国家秘密标识硬阻断与 OOXML 旁路）
+    ├── pack-cn-tech-transfer/          # 成果转化合同条款审阅（4 类合同路由 + 28 条规则 + 双立场）
+    └── pack-ai-training-copyright/     # 训练数据版权合规清单（14 条规则，含 Data-BOM、TC260-003 与 EU AI Act）
 ```
 
 ## 快速校验
 
 ```bash
-node scripts/validate-pack.mjs packs/pack-cn-nsfc-form
-node scripts/validate-pack.mjs packs/pack-cn-archive
+node scripts/update-checksums.mjs
+npm run validate:all
+node --test
 ```
 
 ## 门禁纪律（`RF-008` – `RF-010`）

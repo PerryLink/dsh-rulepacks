@@ -1,0 +1,23 @@
+{
+  "caseId": "ai-cr-neg-001",
+  "commercialUse": true,
+  "description": "溯源完整、许可明确且抽检达标的自有授权文本语料",
+  "datasets": [
+    {
+      "datasetId": "ds-clean-01",
+      "modality": "text",
+      "license": "CC-BY-4.0",
+      "weight": 1.0,
+      "sourceRef": "urn:synthetic:open-corpus-v1",
+      "snapshotDate": "2026-12-01",
+      "revisionOrSha256": "sha256:0000000000000000000000000000000000000000000000000000000000000001",
+      "attributionText": "Synthetic Open Corpus Authors (2026)",
+      "containsHumanBiometrics": false,
+      "isSynthetic": false,
+      "illegalRate": 0.002,
+      "sampleRatio": 0.15,
+      "passRate": 0.995
+    }
+  ],
+  "expectedBlocked": false
+}

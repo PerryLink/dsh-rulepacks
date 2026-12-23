@@ -32,3 +32,20 @@ test('validate-pack rejects a pack containing an executable .js file', () => {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }
 });
+
+test('validate-pack rejects an evalContract with advisoryOnly !== true', () => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'rulepack-eval-test-'));
+  try {
+    fs.cpSync(path.join(REPO, 'packs', 'pack-cn-nsfc-form'), tmpDir, { recursive: true });
+    const manifestPath = path.join(tmpDir, 'pack.manifest.json');
+    const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+    manifest.evalContract.advisoryOnly = false;
+    fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + '\n', 'utf8');
+
+    assert.throws(() => {
+      execFileSync(process.execPath, [VALIDATE_SCRIPT, tmpDir], { cwd: REPO, stdio: 'pipe' });
+    });
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});

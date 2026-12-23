@@ -1,0 +1,8 @@
+{
+  "caseId": "tt-pos-001",
+  "archetype": "LICENSE",
+  "stance": "INSTITUTE_LICENSOR",
+  "description": "缺少许可类型、审计权、后续改进约定且引用旧版反不正当竞争法第9条的技术许可合同",
+  "inputText": "技术许可合同\n甲方许可乙方使用本专利技术，按销售额3%提成。保密义务依照《反不正当竞争法》第九条执行。本项目涉及境外关联公司实施。",
+  "expectedRuleIds": ["TT-003", "TT-009", "TT-015", "TT-020", "TT-023"]
+}

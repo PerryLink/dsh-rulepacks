@@ -1,0 +1,10 @@
+{
+  "caseId": "ai-cr-pos-001",
+  "commercialUse": true,
+  "description": "包含 CC-BY-NC 与 MIT 洗白文本语料的混合训练清单",
+  "datasets": [
+    { "datasetId": "ds-nc-01", "modality": "text", "license": "CC-BY-NC-4.0", "weight": 0.4 },
+    { "datasetId": "ds-launder-02", "modality": "text", "license": "MIT", "weight": 0.6 }
+  ],
+  "expectedRuleIds": ["AI-CR-002", "AI-CR-003", "AI-CR-006", "AI-CR-014"]
+}

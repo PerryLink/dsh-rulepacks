@@ -1,0 +1,9 @@
+{
+  "caseId": "ai-cr-exc-001",
+  "commercialUse": false,
+  "description": "纯学术非商业研究（commercialUse=false）跳过 CC-BY-NC 商用阻断",
+  "datasets": [
+    { "datasetId": "ds-academic-01", "modality": "text", "license": "CC-BY-NC-4.0", "weight": 1.0 }
+  ],
+  "expectedSuppressedRuleIds": ["AI-CR-003"]
+}

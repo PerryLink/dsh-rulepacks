@@ -1,0 +1,217 @@
+{
+  "packId": "pack-cn-sensitive-dlp",
+  "version": "2027.1.0",
+  "rules": [
+    {
+      "id": "DLP-001",
+      "title": "疑似国家秘密标识（绝密/机密/秘密★）强制阻断",
+      "severity": "error",
+      "action": "block",
+      "checkMode": "deterministic",
+      "requiredCapabilities": [],
+      "basis": {
+        "sourceId": "cn-state-secrets-law-2024",
+        "clause": "第三十条",
+        "kind": "explicit-statute",
+        "excerpt": "禁止在互联网及其他公共信息网络或者未采取保密措施的有线和无线通信中传递国家秘密。"
+      },
+      "params": {
+        "markers": ["绝密★", "机密★", "秘密★", "绝密*", "机密*", "秘密*"]
+      },
+      "evidenceAnchor": { "fileRole": "local-text-or-doc", "locateBy": ["line", "maskedPreview"] },
+      "literalDiffTemplate": "第 {{line}} 行检出疑似国家秘密标识，已硬阻断处理。请立即断开网络连接，停止上传或外发，并按《保守国家秘密法》规定向本单位保密工作机构报告处置（本工具非涉密合规或脱密工具）。"
+    },
+    {
+      "id": "DLP-002",
+      "title": "中国大陆居民身份证号（GB 11643 校验位验证）",
+      "severity": "warn",
+      "action": "mask",
+      "checkMode": "deterministic",
+      "requiredCapabilities": [],
+      "basis": {
+        "sourceId": "cn-pipl-2021",
+        "clause": "第二十八条",
+        "kind": "derived-from-principle",
+        "excerpt": "敏感个人信息是一旦泄露或者非法使用，容易导致自然人的人格尊严受到侵害或者人身、财产安全受到危害的个人信息。"
+      },
+      "exceptionLogic": { "paramEq": { "key": "allowSyntheticFixtures", "value": true } },
+      "params": { "validator": "isValidChinaIdCard" },
+      "evidenceAnchor": { "fileRole": "local-text-or-doc", "locateBy": ["line", "maskedPreview"] },
+      "literalDiffTemplate": "第 {{line}} 行检出有效校验位的居民身份证号（已脱敏预览：{{maskedPreview}}）。"
+    },
+    {
+      "id": "DLP-003",
+      "title": "银行卡号（Luhn 校验）",
+      "severity": "warn",
+      "action": "mask",
+      "checkMode": "deterministic",
+      "requiredCapabilities": [],
+      "basis": {
+        "sourceId": "cn-pipl-2021",
+        "clause": "第二十八条",
+        "kind": "derived-from-principle",
+        "excerpt": "敏感个人信息是一旦泄露或者非法使用，容易导致自然人的人格尊严受到侵害或者人身、财产安全受到危害的个人信息，包括金融账户等信息。"
+      },
+      "params": { "validator": "isValidLuhn", "minDigits": 13, "maxDigits": 19 },
+      "evidenceAnchor": { "fileRole": "local-text-or-doc", "locateBy": ["line", "maskedPreview"] },
+      "literalDiffTemplate": "第 {{line}} 行检出通过 Luhn 校验的疑似银行卡号（{{maskedPreview}}）。"
+    },
+    {
+      "id": "DLP-004",
+      "title": "中国大陆手机号码",
+      "severity": "warn",
+      "action": "mask",
+      "checkMode": "deterministic",
+      "requiredCapabilities": [],
+      "basis": {
+        "sourceId": "cn-gbt-35273-2020",
+        "clause": "附录A",
+        "kind": "derived-from-principle",
+        "paraphrase": "手机号码属于常见个人基本联系信息，外发或入模前应按最小必要原则脱敏。"
+      },
+      "params": { "pattern": "(?<!\\d)1[3-9]\\d{9}(?!\\d)" },
+      "evidenceAnchor": { "fileRole": "local-text-or-doc", "locateBy": ["line", "maskedPreview"] },
+      "literalDiffTemplate": "第 {{line}} 行检出手机号码（{{maskedPreview}}）。"
+    },
+    {
+      "id": "DLP-005",
+      "title": "统一社会信用代码（GB 32100 Mod 31 校验）",
+      "severity": "info",
+      "action": "warn",
+      "checkMode": "deterministic",
+      "requiredCapabilities": [],
+      "basis": {
+        "sourceId": "cn-dsl-2021",
+        "clause": "第二十一条",
+        "kind": "institutional-configuration",
+        "excerpt": "国家建立数据分类分级保护制度，根据数据在经济社会发展中的重要程度，以及一旦遭到篡改、破坏、泄露或者非法获取、非法利用，对国家安全、公共利益或者个人、组织合法权益造成的危害程度，对数据实行分类分级保护。"
+      },
+      "params": { "validator": "isValidUscc" },
+      "evidenceAnchor": { "fileRole": "local-text-or-doc", "locateBy": ["line", "maskedPreview"] },
+      "literalDiffTemplate": "第 {{line}} 行检出通过 Mod 31 校验的统一社会信用代码（{{maskedPreview}}），请确认是否允许暴露主体身份。"
+    },
+    {
+      "id": "DLP-006",
+      "title": "私钥、API 令牌或高熵凭据",
+      "severity": "error",
+      "action": "block",
+      "checkMode": "deterministic",
+      "requiredCapabilities": [],
+      "basis": {
+        "sourceId": "cn-dsl-2021",
+        "clause": "第二十七条",
+        "kind": "explicit-statute",
+        "excerpt": "开展数据处理活动应当依照法律、法规的规定，建立健全全流程数据安全管理制度，组织开展数据安全教育培训，采取相应的技术措施和其他必要措施，保障数据安全。"
+      },
+      "params": { "validator": "isAnchoredHighEntropySecret" },
+      "evidenceAnchor": { "fileRole": "local-text-or-doc", "locateBy": ["line", "maskedPreview"] },
+      "literalDiffTemplate": "第 {{line}} 行检出私钥或高熵 API 凭据（{{maskedPreview}}），禁止明文外发。"
+    },
+    {
+      "id": "DLP-007",
+      "title": "含口令的数据库连接串",
+      "severity": "error",
+      "action": "block",
+      "checkMode": "deterministic",
+      "requiredCapabilities": [],
+      "basis": {
+        "sourceId": "cn-dsl-2021",
+        "clause": "第二十七条",
+        "kind": "explicit-statute",
+        "excerpt": "开展数据处理活动应当依照法律、法规的规定，建立健全全流程数据安全管理制度，采取相应的技术措施和其他必要措施，保障数据安全。"
+      },
+      "params": { "schemes": ["postgres", "postgresql", "mysql", "mongodb", "redis", "amqp"] },
+      "evidenceAnchor": { "fileRole": "local-text-or-doc", "locateBy": ["line", "maskedPreview"] },
+      "literalDiffTemplate": "第 {{line}} 行检出含明文口令的连接串（{{maskedPreview}}），已阻断。"
+    },
+    {
+      "id": "DLP-008",
+      "title": "两级中文姓名共现（仅在标签或联系语境下触发）",
+      "severity": "warn",
+      "action": "mask",
+      "checkMode": "deterministic",
+      "requiredCapabilities": [],
+      "basis": {
+        "sourceId": "cn-gbt-35273-2020",
+        "clause": "附录A",
+        "kind": "derived-from-principle",
+        "paraphrase": "自然人姓名结合职务、联系方式或证件语境出现时构成可识别个人信息，需在语境锚定下谨慎脱敏以降低误报。"
+      },
+      "params": { "contextAnchors": ["姓名", "联系人", "申请人", "法定代表人", "经办人", "患者", "客户"] },
+      "evidenceAnchor": { "fileRole": "local-text-or-doc", "locateBy": ["line", "maskedPreview"] },
+      "literalDiffTemplate": "第 {{line}} 行在身份语境下检出中文姓名（{{maskedPreview}}）。"
+    },
+    {
+      "id": "DLP-009",
+      "title": "未公开财务或并购重组内幕敏感词近邻共现",
+      "severity": "warn",
+      "action": "warn",
+      "checkMode": "deterministic",
+      "requiredCapabilities": [],
+      "basis": {
+        "sourceId": "cn-dsl-2021",
+        "clause": "第二十一条",
+        "kind": "derived-from-principle",
+        "excerpt": "对数据实行分类分级保护，防止重要数据及未公开敏感商业信息泄露。"
+      },
+      "params": {
+        "windowChars": 40,
+        "groupA": ["未公开", "内幕", "拟收购", "业绩预告", "重组方案", "停牌"],
+        "groupB": ["净利润", "营收", "估值", "交易对价", "增发", "董事会"]
+      },
+      "evidenceAnchor": { "fileRole": "local-text-or-doc", "locateBy": ["line", "maskedPreview"] },
+      "literalDiffTemplate": "第 {{line}} 行检出未公开财务/并购敏感语境共现，请确认是否已履行信息披露或保密审批。"
+    },
+    {
+      "id": "DLP-010",
+      "title": "DOCX 修订痕迹中残留已删除文本（w:del）",
+      "severity": "warn",
+      "action": "warn",
+      "checkMode": "deterministic",
+      "requiredCapabilities": ["docx_properties"],
+      "basis": {
+        "sourceId": "cn-dsl-2021",
+        "clause": "第二十七条",
+        "kind": "derived-from-principle",
+        "excerpt": "开展数据处理活动应当采取相应的技术措施和其他必要措施，保障数据安全。"
+      },
+      "params": { "xmlTag": "w:del" },
+      "evidenceAnchor": { "fileRole": "ooxml-docx", "locateBy": ["entryPath", "maskedPreview"] },
+      "literalDiffTemplate": "DOCX 文件 {{entryPath}} 中检测到未清理的修订删除痕迹（w:del），可能残留历史敏感内容。"
+    },
+    {
+      "id": "DLP-011",
+      "title": "OOXML 文档核心属性（作者/公司/最后修改人）暴露",
+      "severity": "info",
+      "action": "warn",
+      "checkMode": "deterministic",
+      "requiredCapabilities": ["docx_properties"],
+      "basis": {
+        "sourceId": "cn-gbt-35273-2020",
+        "clause": "第7.2条",
+        "kind": "institutional-configuration",
+        "paraphrase": "外发办公文档前建议清理元数据中的作者、单位与修订者字段，避免旁路泄露组织与个人身份。"
+      },
+      "params": { "properties": ["dc:creator", "cp:lastModifiedBy", "Company"] },
+      "evidenceAnchor": { "fileRole": "ooxml-doc", "locateBy": ["entryPath", "property"] },
+      "literalDiffTemplate": "文档元数据 {{entryPath}} 包含非空属性 {{property}}，建议外发前清理。"
+    },
+    {
+      "id": "DLP-012",
+      "title": "XLSX 隐藏工作表/公式或 PPTX 演讲者备注旁路风险",
+      "severity": "warn",
+      "action": "warn",
+      "checkMode": "deterministic",
+      "requiredCapabilities": ["docx_properties"],
+      "basis": {
+        "sourceId": "cn-dsl-2021",
+        "clause": "第二十七条",
+        "kind": "derived-from-principle",
+        "excerpt": "开展数据处理活动应当采取相应的技术措施和其他必要措施，保障数据安全。"
+      },
+      "params": { "targets": ["xl/workbook.xml", "xl/worksheets/", "ppt/notesSlides/"] },
+      "evidenceAnchor": { "fileRole": "ooxml-office", "locateBy": ["entryPath", "maskedPreview"] },
+      "literalDiffTemplate": "办公文档 {{entryPath}} 存在隐藏工作表、未脱敏公式或演讲者备注，需复核是否存在敏感信息旁路泄露。"
+    }
+  ]
+}

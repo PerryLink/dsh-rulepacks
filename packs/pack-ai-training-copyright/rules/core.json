@@ -1,0 +1,237 @@
+{
+  "packId": "pack-ai-training-copyright",
+  "version": "2027.1.0",
+  "rules": [
+    {
+      "id": "AI-CR-001",
+      "title": "数据集缺少明确许可证声明或 SPDX 标识",
+      "severity": "error",
+      "checkMode": "deterministic",
+      "requiredCapabilities": [],
+      "basis": {
+        "sourceId": "cn-genai-measures-2023",
+        "clause": "第七条",
+        "kind": "explicit-statute",
+        "excerpt": "生成式人工智能服务提供者应当依法开展预训练、优化训练等训练数据处理活动，使用具有合法来源的数据和基础模型；涉及知识产权的，不得侵害他人依法享有的知识产权。"
+      },
+      "params": { "checkedFiles": ["README.md", "dataset_info.json", "datapackage.json", "croissant.json", "LICENSE"] },
+      "evidenceAnchor": { "fileRole": "dataset-metadata", "locateBy": ["datasetId", "file"] },
+      "literalDiffTemplate": "数据集 {{datasetId}} 未检出有效许可证声明，按默认保留全部权利（All Rights Reserved）处理，禁止直接用于商用训练。"
+    },
+    {
+      "id": "AI-CR-002",
+      "title": "疑似许可证洗白（License Laundering）：非代码语料声明软件代码许可且无上游溯源",
+      "severity": "warn",
+      "checkMode": "deterministic",
+      "requiredCapabilities": [],
+      "basis": {
+        "sourceId": "cn-copyright-law-2020",
+        "clause": "第十条",
+        "kind": "derived-from-principle",
+        "excerpt": "著作权人享有复制权、发行权、信息网络传播权及汇编权，二次打包者不得超越原权利人授权范围擅自变更许可条件。"
+      },
+      "params": {
+        "codeLicenses": ["MIT", "Apache-2.0", "BSD-2-Clause", "BSD-3-Clause", "ISC"],
+        "nonCodeModalities": ["text", "image", "audio", "video", "multimodal"]
+      },
+      "evidenceAnchor": { "fileRole": "dataset-metadata", "locateBy": ["datasetId", "license"] },
+      "literalDiffTemplate": "数据集 {{datasetId}} 为非代码模态却标注 {{license}} 且缺少上游原始 URL/权利链证明，触发许可证洗白风险预警。"
+    },
+    {
+      "id": "AI-CR-003",
+      "title": "CC-BY-NC / 非商业限定许可用于商业训练阻断",
+      "severity": "error",
+      "checkMode": "deterministic",
+      "requiredCapabilities": [],
+      "basis": {
+        "sourceId": "cn-copyright-law-2020",
+        "clause": "第五十二条",
+        "kind": "explicit-statute",
+        "excerpt": "未经著作权人许可，超出授权范围使用作品的，应当承担停止侵害、消除影响、赔礼道歉、赔偿损失等民事责任。"
+      },
+      "exceptionLogic": { "paramEq": { "key": "commercialUse", "value": false } },
+      "params": { "blockedPatterns": ["CC-BY-NC", "CC-BY-NC-SA", "CC-BY-NC-ND", "NON-COMMERCIAL"] },
+      "evidenceAnchor": { "fileRole": "dataset-metadata", "locateBy": ["datasetId", "license"] },
+      "literalDiffTemplate": "数据集 {{datasetId}} 许可证含非商业限定（{{license}}），在 commercialUse=true 场景下强制阻断。"
+    },
+    {
+      "id": "AI-CR-004",
+      "title": "混合训练 Data-BOM 中存在 ShareAlike / Copyleft 污染传导风险",
+      "severity": "warn",
+      "checkMode": "deterministic",
+      "requiredCapabilities": [],
+      "basis": {
+        "sourceId": "cn-copyright-law-2020",
+        "clause": "第十三条",
+        "kind": "derived-from-principle",
+        "excerpt": "改编、翻译、注释、整理已有作品而产生的作品，其著作权由改编、翻译、注释、整理人享有，但行使著作权时不得侵犯原作品的著作权。"
+      },
+      "params": { "copyleftLicenses": ["CC-BY-SA-3.0", "CC-BY-SA-4.0", "GPL-3.0", "AGPL-3.0", "ODbL-1.0"] },
+      "evidenceAnchor": { "fileRole": "dataset-bom", "locateBy": ["datasetId", "weight"] },
+      "literalDiffTemplate": "混合配比中包含具有相同方式共享/传染性许可的数据源 {{datasetId}}（{{license}}），须评估衍生数据集与模型权重分发约束。"
+    },
+    {
+      "id": "AI-CR-005",
+      "title": "OpenRAIL-M / RAIL 类许可证附件 A 使用限制传导要求",
+      "severity": "warn",
+      "checkMode": "deterministic",
+      "requiredCapabilities": [],
+      "basis": {
+        "sourceId": "cn-genai-measures-2023",
+        "clause": "第七条",
+        "kind": "derived-from-principle",
+        "excerpt": "使用具有合法来源的数据和基础模型，并遵守相应许可协议中的使用限制传导条款。"
+      },
+      "params": { "railPatterns": ["OpenRAIL", "BigScience-RAIL", "CreativeML-OpenRAIL"] },
+      "evidenceAnchor": { "fileRole": "dataset-metadata", "locateBy": ["datasetId", "license"] },
+      "literalDiffTemplate": "数据集 {{datasetId}} 采用 {{license}}，须在下游模型卡与分发协议中完整传导附件 A（Use-based Restrictions）。"
+    },
+    {
+      "id": "AI-CR-006",
+      "title": "中国法下无广义法定 TDM（文本与数据挖掘）例外提示",
+      "severity": "warn",
+      "checkMode": "deterministic",
+      "requiredCapabilities": [],
+      "basis": {
+        "sourceId": "cn-copyright-law-2020",
+        "clause": "第二十四条",
+        "kind": "derived-from-principle",
+        "excerpt": "法律列举的合理使用情形限于个人学习研究、适当引用、学校课堂教学或科学研究少量复制等封闭清单，未设立商业化模型训练的广义法定 TDM 例外。"
+      },
+      "params": { "flag": "NO_STATUTORY_TDM_EXCEPTION" },
+      "evidenceAnchor": { "fileRole": "dataset-bom", "locateBy": ["jurisdiction"] },
+      "literalDiffTemplate": "面向中国境内商业训练与部署时，无法依赖广义法定 TDM 例外，须确保逐项语料具备明确授权、公有领域证明或合规过滤。"
+    },
+    {
+      "id": "AI-CR-007",
+      "title": "人脸肖像、声音及生物识别语料人格权授权门禁（民法典第1023条）",
+      "severity": "error",
+      "checkMode": "deterministic",
+      "requiredCapabilities": [],
+      "basis": {
+        "sourceId": "cn-civil-code-personality-2020",
+        "clause": "第一千零二十三条",
+        "kind": "explicit-statute",
+        "excerpt": "对自然人声音的保护，参照适用肖像权保护的有关规定。未经肖像权人同意，不得制作、使用、公开肖像权人的肖像。"
+      },
+      "exceptionLogic": { "paramEq": { "key": "containsHumanBiometrics", "value": false } },
+      "params": { "modalities": ["image", "audio", "video"] },
+      "evidenceAnchor": { "fileRole": "dataset-metadata", "locateBy": ["datasetId", "modality"] },
+      "literalDiffTemplate": "数据集 {{datasetId}} 包含自然人肖像、声音或生物识别特征，缺少单独知情同意/肖像声音授权证明，已阻断。"
+    },
+    {
+      "id": "AI-CR-008",
+      "title": "合成数据谱系与教师模型 ToS（禁止蒸馏/竞品训练条款）核查",
+      "severity": "warn",
+      "checkMode": "deterministic",
+      "requiredCapabilities": [],
+      "basis": {
+        "sourceId": "cn-genai-measures-2023",
+        "clause": "第七条",
+        "kind": "derived-from-principle",
+        "excerpt": "使用具有合法来源的数据和基础模型，不得违反上游模型服务条款中关于禁止蒸馏或训练竞品模型的约定。"
+      },
+      "exceptionLogic": { "paramEq": { "key": "isSynthetic", "value": false } },
+      "params": { "requiredFields": ["teacherModel", "teacherLicenseOrTos", "distillationPermitted"] },
+      "evidenceAnchor": { "fileRole": "dataset-metadata", "locateBy": ["datasetId", "teacherModel"] },
+      "literalDiffTemplate": "合成数据集 {{datasetId}} 未完整声明教师模型名称、ToS 许可及是否允许蒸馏训练。"
+    },
+    {
+      "id": "AI-CR-009",
+      "title": "2025《人工智能生成合成内容标识办法》（GB 45438-2025）显式/隐式标识核查",
+      "severity": "warn",
+      "checkMode": "deterministic",
+      "requiredCapabilities": [],
+      "basis": {
+        "sourceId": "cn-gb-45438-2025",
+        "clause": "第4~5章",
+        "kind": "derived-from-principle",
+        "paraphrase": "含合成语料或面向生成式输出的训练管线应核验显式提示与元数据隐式标识，不得恶意去除既有生成内容标识。"
+      },
+      "exceptionLogic": { "paramEq": { "key": "isSynthetic", "value": false } },
+      "params": { "effectiveDate": "2025-09-01" },
+      "evidenceAnchor": { "fileRole": "dataset-metadata", "locateBy": ["datasetId"] },
+      "literalDiffTemplate": "合成数据集 {{datasetId}} 未记录生成合成内容标识状态（GB 45438—2025），需确认未剥离既有隐式元数据标识。"
+    },
+    {
+      "id": "AI-CR-010",
+      "title": "TC260-003 §5.1 单一来源违法违规信息占比超过 5% 阻断门槛",
+      "severity": "warn",
+      "checkMode": "deterministic",
+      "requiredCapabilities": [],
+      "basis": {
+        "sourceId": "cn-tc260-003",
+        "clause": "5.1",
+        "kind": "derived-from-principle",
+        "paraphrase": "单一语料来源中违法不良信息比例超过 5% 时，不应将其纳入黑名单之外的可用训练语料池。"
+      },
+      "params": { "maxIllegalRate": 0.05 },
+      "evidenceAnchor": { "fileRole": "dataset-quality-report", "locateBy": ["datasetId", "illegalRate"] },
+      "literalDiffTemplate": "数据集 {{datasetId}} 违法不良信息抽检比例为 {{illegalRate}}，超过 TC260-003 5% 上限阈值，应予剔除。"
+    },
+    {
+      "id": "AI-CR-011",
+      "title": "TC260-003 §9.2 语料抽检覆盖率（≥10%）与人工复核合格率（≥98%）门槛",
+      "severity": "warn",
+      "checkMode": "deterministic",
+      "requiredCapabilities": [],
+      "basis": {
+        "sourceId": "cn-tc260-003",
+        "clause": "9.2",
+        "kind": "derived-from-principle",
+        "paraphrase": "训练语料投入使用前应按不低于规定比例抽检并达到较高安全合格率，并留存可审计的抽检记录。"
+      },
+      "params": { "minSampleRatio": 0.1, "minPassRate": 0.98 },
+      "evidenceAnchor": { "fileRole": "dataset-quality-report", "locateBy": ["datasetId", "sampleRatio", "passRate"] },
+      "literalDiffTemplate": "数据集 {{datasetId}} 抽检比例或合格率未达到 TC260-003 建议门槛（抽检 ≥10%、合格率 ≥98%）。"
+    },
+    {
+      "id": "AI-CR-012",
+      "title": "EU AI Act Art. 53(1)(d) 训练数据公开摘要（2025-07-24 模板与商业秘密分层）",
+      "severity": "info",
+      "checkMode": "deterministic",
+      "requiredCapabilities": [],
+      "basis": {
+        "sourceId": "eu-ai-act-2024-1689",
+        "clause": "Article 53(1)(d)",
+        "kind": "institutional-configuration",
+        "excerpt": "Providers of general-purpose AI models shall draw up and make publicly available a sufficiently detailed summary about the content used for training of the general-purpose AI model, according to a template provided by the AI Office."
+      },
+      "params": { "topDomainsPercent": 0.1, "smeTopDomainsPercent": 0.05, "smeMaxDomains": 1000 },
+      "evidenceAnchor": { "fileRole": "dataset-bom", "locateBy": ["euSummaryReady"] },
+      "literalDiffTemplate": "面向欧盟市场提供通用人工智能模型时，应按 EU AI Office 模板生成分层训练数据摘要（大型企业披露前 10% 域名，SME 前 5% 或上限 1000 个域名，保护商业秘密配比）。"
+    },
+    {
+      "id": "AI-CR-013",
+      "title": "署名（Attribution）与 NOTICE/LICENSE 文件完整性核查",
+      "severity": "warn",
+      "checkMode": "deterministic",
+      "requiredCapabilities": [],
+      "basis": {
+        "sourceId": "cn-copyright-law-2020",
+        "clause": "第十条",
+        "kind": "derived-from-principle",
+        "excerpt": "著作权人享有署名权，即表明作者身份，在作品上署名的权利；使用 CC-BY 或 Apache-2.0 等许可须保留原署名与 NOTICE 声明。"
+      },
+      "params": { "attributionRequiredLicenses": ["CC-BY-4.0", "CC-BY-3.0", "CC-BY-SA-4.0", "Apache-2.0", "MIT", "BSD-3-Clause"] },
+      "evidenceAnchor": { "fileRole": "dataset-metadata", "locateBy": ["datasetId", "attributionText"] },
+      "literalDiffTemplate": "数据集 {{datasetId}} 采用需履行署名义务的许可证，但缺少作者/版权声明或 NOTICE 文本。"
+    },
+    {
+      "id": "AI-CR-014",
+      "title": "上游来源 URL、采集快照时间与版本哈希溯源字段缺失",
+      "severity": "warn",
+      "checkMode": "deterministic",
+      "requiredCapabilities": [],
+      "basis": {
+        "sourceId": "cn-genai-measures-2023",
+        "clause": "第七条",
+        "kind": "derived-from-principle",
+        "excerpt": "训练数据处理活动应当可追溯，证明数据具有合法来源。"
+      },
+      "params": { "requiredProvenance": ["sourceUrl", "snapshotDate", "revisionOrSha256"] },
+      "evidenceAnchor": { "fileRole": "dataset-metadata", "locateBy": ["datasetId"] },
+      "literalDiffTemplate": "数据集 {{datasetId}} 缺少上游来源 URL、快照日期或内容哈希，无法形成完整合规审计证据链。"
+    }
+  ]
+}

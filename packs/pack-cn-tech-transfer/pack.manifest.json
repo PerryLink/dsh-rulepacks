@@ -1,0 +1,18 @@
+{
+  "schema": "rulepack-manifest/0.1",
+  "packId": "pack-cn-tech-transfer",
+  "version": "2027.1.0",
+  "domain": "cn-tech-transfer-contract",
+  "jurisdiction": [
+    "CN"
+  ],
+  "minEngineVersion": ">=0.4.0",
+  "license": "Apache-2.0",
+  "executable": false,
+  "containsClassifiedMaterial": false,
+  "disclaimer": "仅作科技成果转化合同条款缺失、权属冲突与合规风险辅助审阅，不构成正式法律意见或税务筹划结论；涉及重大交易、跨境技术出口及涉税认定请咨询执业律师或主管机关。",
+  "checksums": {
+    "sources/sources.json": "sha256:aa66b9ee9c8af185cd5f7678a8d767176384b0981105b9cd5b7ece829a14c1bb",
+    "rules/core.json": "sha256:1e84a268ae42d113bbc7f73e7950fcefb407ce04ea8256090cd701eaa43b6d85"
+  }
+}

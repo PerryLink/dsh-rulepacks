@@ -103,6 +103,35 @@ function main() {
     }
   }
 
+  // Optional rulepack-eval/1 evalContract validation
+  if (manifest.evalContract !== undefined) {
+    const ec = manifest.evalContract;
+    const allowedGrading = new Set(['deterministic_diff', 'hybrid_human_review']);
+    const allowedExceptions = new Set(['NO_TESTS_FOUND', 'TOOL_MISSING', 'TIMEOUT', 'SKIPPED_UNSUPPORTED', 'CONFIG_MISSING']);
+    if (!ec || typeof ec !== 'object' || Array.isArray(ec)) {
+      errors.push('[RF-011] manifest.evalContract must be an object');
+    } else {
+      if (ec.schema !== 'rulepack-eval/1') errors.push('[RF-011] evalContract.schema must be "rulepack-eval/1"');
+      if (ec.advisoryOnly !== true) errors.push('[RF-011] evalContract.advisoryOnly must be true');
+      if (typeof ec.inputSchemaRef !== 'string' || !ec.inputSchemaRef) errors.push('[RF-011] evalContract.inputSchemaRef required');
+      if (typeof ec.outputSchemaRef !== 'string' || !ec.outputSchemaRef) errors.push('[RF-011] evalContract.outputSchemaRef required');
+      if (!allowedGrading.has(ec.gradingMode)) errors.push(`[RF-011] invalid evalContract.gradingMode: ${ec.gradingMode}`);
+      if (!Number.isInteger(ec.maxRecommendedAttempts) || ec.maxRecommendedAttempts < 1 || ec.maxRecommendedAttempts > 5) {
+        errors.push('[RF-011] evalContract.maxRecommendedAttempts must be an integer 1..5');
+      }
+      if (typeof ec.fixtureSuiteRef !== 'string' || !fs.existsSync(path.join(packDir, ec.fixtureSuiteRef))) {
+        errors.push(`[RF-011] evalContract.fixtureSuiteRef path missing: ${ec.fixtureSuiteRef}`);
+      }
+      if (!Array.isArray(ec.exceptionCodes) || ec.exceptionCodes.length === 0) {
+        errors.push('[RF-011] evalContract.exceptionCodes must be a non-empty array');
+      } else {
+        for (const code of ec.exceptionCodes) {
+          if (!allowedExceptions.has(code)) errors.push(`[RF-011] unsupported evalContract.exceptionCode: ${code}`);
+        }
+      }
+    }
+  }
+
   const sourcesDoc = JSON.parse(fs.readFileSync(sourcesPath, 'utf8'));
   const sourceMap = new Map();
   const now = Date.now();

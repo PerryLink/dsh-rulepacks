@@ -1,0 +1,457 @@
+{
+  "packId": "pack-cn-tech-transfer",
+  "version": "2027.1.0",
+  "archetypes": ["ASSIGNMENT", "LICENSE", "CO_DEV", "EQUITY_EMPOWERMENT"],
+  "stances": ["INSTITUTE_LICENSOR", "ENTERPRISE_LICENSEE"],
+  "rules": [
+    {
+      "id": "TT-001",
+      "title": "背景知识产权（Background IP）清单与权属边界未界定",
+      "severity": "warn",
+      "checkMode": "deterministic",
+      "requiredCapabilities": [],
+      "basis": {
+        "sourceId": "cn-civil-code-2020",
+        "clause": "第八百四十五条",
+        "kind": "derived-from-principle",
+        "excerpt": "技术合同的内容一般包括项目的名称，标的的内容、范围和要求，技术情报和资料的保密，技术成果的收益分配办法等条款。"
+      },
+      "params": { "appliesTo": ["ASSIGNMENT", "LICENSE", "CO_DEV", "EQUITY_EMPOWERMENT"], "category": "ownership" },
+      "evidenceAnchor": { "fileRole": "contract-draft", "locateBy": ["section", "clause"] },
+      "literalDiffTemplate": "合同未明确列明各方带入的背景知识产权清单，易引发前景与背景权利混同争议。"
+    },
+    {
+      "id": "TT-002",
+      "title": "前景知识产权（Foreground IP）归属与专利申请权未明确",
+      "severity": "error",
+      "checkMode": "deterministic",
+      "requiredCapabilities": [],
+      "basis": {
+        "sourceId": "cn-civil-code-2020",
+        "clause": "第八百五十九条",
+        "kind": "explicit-statute",
+        "excerpt": "委托开发完成的发明创造，除法律另有规定或者当事人另有约定外，申请专利的权利属于研究开发人。"
+      },
+      "params": { "appliesTo": ["CO_DEV", "EQUITY_EMPOWERMENT"], "category": "ownership" },
+      "evidenceAnchor": { "fileRole": "contract-draft", "locateBy": ["section", "clause"] },
+      "literalDiffTemplate": "合作/委托开发或作价入股合同未明确前景成果归属与专利申请权，默认规则可能与商业预期相悖。"
+    },
+    {
+      "id": "TT-003",
+      "title": "后续改进技术成果归属与分享条款缺失或显失公平",
+      "severity": "error",
+      "checkMode": "deterministic",
+      "requiredCapabilities": [],
+      "basis": {
+        "sourceId": "cn-civil-code-2020",
+        "clause": "第八百七十五条",
+        "kind": "explicit-statute",
+        "excerpt": "当事人可以按照互利的原则，在合同中约定实施专利、使用技术秘密后续改进的技术成果的分享办法；没有约定或者约定不明确，一方后续改进的技术成果，其他各方无权分享。"
+      },
+      "params": { "appliesTo": ["ASSIGNMENT", "LICENSE", "CO_DEV", "EQUITY_EMPOWERMENT"], "category": "ownership" },
+      "evidenceAnchor": { "fileRole": "contract-draft", "locateBy": ["section", "clause"] },
+      "literalDiffTemplate": "未约定后续改进成果归属或存在单方无偿回授（Grant-back），存在技术垄断或权属失衡风险。"
+    },
+    {
+      "id": "TT-004",
+      "title": "非正常限制技术竞争/非法垄断技术条款（民法典第850条无效风险）",
+      "severity": "error",
+      "checkMode": "deterministic",
+      "requiredCapabilities": [],
+      "basis": {
+        "sourceId": "cn-civil-code-2020",
+        "clause": "第八百五十条",
+        "kind": "explicit-statute",
+        "excerpt": "非法垄断技术或者侵害他人技术成果的技术合同无效。"
+      },
+      "params": { "appliesTo": ["ASSIGNMENT", "LICENSE", "CO_DEV"], "category": "ownership" },
+      "evidenceAnchor": { "fileRole": "contract-draft", "locateBy": ["section", "clause"] },
+      "literalDiffTemplate": "检出禁止对方进行后续研发、单方无偿独占回授或限制合理使用渠道等疑似非法垄断技术条款，存在合同条款无效风险。"
+    },
+    {
+      "id": "TT-005",
+      "title": "专利权属瑕疵：未要求核查国知局登记簿质押、查封与在先许可",
+      "severity": "warn",
+      "checkMode": "deterministic",
+      "requiredCapabilities": [],
+      "basis": {
+        "sourceId": "cn-civil-code-2020",
+        "clause": "第八百六十八条",
+        "kind": "derived-from-principle",
+        "excerpt": "让与人应当保证自己是所提供的技术的合法拥有者，并保证所提供的技术完整、无误、有效，能够达到约定的目标。"
+      },
+      "params": { "appliesTo": ["ASSIGNMENT", "LICENSE", "EQUITY_EMPOWERMENT"], "category": "ownership" },
+      "evidenceAnchor": { "fileRole": "contract-draft", "locateBy": ["section", "clause"] },
+      "literalDiffTemplate": "合同未约定交割前查验国家知识产权局专利登记簿副本（确认无质押、司法查封及冲突的在先排他/独占许可）。"
+    },
+    {
+      "id": "TT-006",
+      "title": "共有专利实施、许可与收益分配规则未约定",
+      "severity": "warn",
+      "checkMode": "deterministic",
+      "requiredCapabilities": [],
+      "basis": {
+        "sourceId": "cn-civil-code-2020",
+        "clause": "第八百六十条",
+        "kind": "derived-from-principle",
+        "excerpt": "合作开发完成的发明创造，申请专利的权利属于合作开发的当事人共有；当事人一方转让其共有的专利申请权的，其他各方享有以同等条件优先受让的权利。"
+      },
+      "params": { "appliesTo": ["CO_DEV"], "category": "ownership" },
+      "evidenceAnchor": { "fileRole": "contract-draft", "locateBy": ["section", "clause"] },
+      "literalDiffTemplate": "合作开发合同涉及共有知识产权，但未明确单方实施、普通许可收益分配及维权成本分担机制。"
+    },
+    {
+      "id": "TT-007",
+      "title": "职务科技成果权属与完成人知情/同意确认缺失",
+      "severity": "warn",
+      "checkMode": "deterministic",
+      "requiredCapabilities": [],
+      "basis": {
+        "sourceId": "cn-tech-transfer-law-2015",
+        "clause": "第四十四条",
+        "kind": "derived-from-principle",
+        "excerpt": "职务科技成果转化后，由科技成果完成单位对完成、转化该项科技成果做出重要贡献的人员给予奖励和报酬。"
+      },
+      "params": { "appliesTo": ["ASSIGNMENT", "LICENSE", "EQUITY_EMPOWERMENT"], "category": "ownership" },
+      "evidenceAnchor": { "fileRole": "contract-draft", "locateBy": ["section", "clause"] },
+      "literalDiffTemplate": "涉及高校/科研院所职务科技成果，未见成果归属单位确认或主要完成人知情/赋权决议附件引用。"
+    },
+    {
+      "id": "TT-008",
+      "title": "高校/科研院所保留非商业科研与教学使用权未约定",
+      "severity": "warn",
+      "checkMode": "deterministic",
+      "requiredCapabilities": [],
+      "basis": {
+        "sourceId": "cn-tech-transfer-law-2015",
+        "clause": "第十八条",
+        "kind": "derived-from-principle",
+        "excerpt": "国家设立的研究开发机构、高等院校对其持有的科技成果，可以自主决定转让、许可或者作价投资，但应当通过协议定价、在技术交易市场挂牌交易、拍卖等方式确定价格。"
+      },
+      "params": { "appliesTo": ["ASSIGNMENT", "LICENSE", "EQUITY_EMPOWERMENT"], "category": "license_scope", "stanceFocus": "INSTITUTE_LICENSOR" },
+      "evidenceAnchor": { "fileRole": "contract-draft", "locateBy": ["section", "clause"] },
+      "literalDiffTemplate": "转让或独占许可合同未为科研机构保留非商业教学、学术研究及论文发表使用权。"
+    },
+    {
+      "id": "TT-009",
+      "title": "许可类型（独占/排他/普通）表述模糊或混用",
+      "severity": "error",
+      "checkMode": "deterministic",
+      "requiredCapabilities": [],
+      "basis": {
+        "sourceId": "cn-civil-code-2020",
+        "clause": "第八百六十四条",
+        "kind": "explicit-statute",
+        "excerpt": "技术转让合同和技术许可合同可以约定实施专利或者使用技术秘密的范围，但是不得限制技术竞争和技术发展。"
+      },
+      "params": { "appliesTo": ["LICENSE"], "category": "license_scope" },
+      "evidenceAnchor": { "fileRole": "contract-draft", "locateBy": ["section", "clause"] },
+      "literalDiffTemplate": "技术许可合同未明确界定独占许可、排他许可还是普通许可，或同时出现“独家/排他”混用。"
+    },
+    {
+      "id": "TT-010",
+      "title": "许可地域范围、应用行业领域与实施期限缺失",
+      "severity": "warn",
+      "checkMode": "deterministic",
+      "requiredCapabilities": [],
+      "basis": {
+        "sourceId": "cn-civil-code-2020",
+        "clause": "第八百六十四条",
+        "kind": "derived-from-principle",
+        "excerpt": "技术转让合同和技术许可合同可以约定实施专利或者使用技术秘密的范围，包括实施地域、期限与方式。"
+      },
+      "params": { "appliesTo": ["LICENSE"], "category": "license_scope" },
+      "evidenceAnchor": { "fileRole": "contract-draft", "locateBy": ["section", "clause"] },
+      "literalDiffTemplate": "许可范围未同时明确实施地域、细分行业/应用领域及有效期限（且专利许可期限不应超过专利有效保护期）。"
+    },
+    {
+      "id": "TT-011",
+      "title": "分许可（Sublicense）权限、关联方使用及转授权收益分成未明确",
+      "severity": "warn",
+      "checkMode": "deterministic",
+      "requiredCapabilities": [],
+      "basis": {
+        "sourceId": "cn-civil-code-2020",
+        "clause": "第八百六十七条",
+        "kind": "derived-from-principle",
+        "excerpt": "技术许可合同的被许可人应当按照约定支付使用费，不得允许约定以外的第三人实施该专利或者使用该技术秘密。"
+      },
+      "params": { "appliesTo": ["LICENSE"], "category": "license_scope" },
+      "evidenceAnchor": { "fileRole": "contract-draft", "locateBy": ["section", "clause"] },
+      "literalDiffTemplate": "未明确被许可人是否享有分许可权、关联公司是否纳入被许可主体，以及分许可收益分成比例。"
+    },
+    {
+      "id": "TT-012",
+      "title": "专利到期、被宣告无效或技术秘密公开后的许可费调整机制缺失",
+      "severity": "warn",
+      "checkMode": "deterministic",
+      "requiredCapabilities": [],
+      "basis": {
+        "sourceId": "cn-civil-code-2020",
+        "clause": "第八百七十七条",
+        "kind": "derived-from-principle",
+        "excerpt": "专利实施许可合同只在该专利权的存续期限内有效；专利权有效期限届满或者专利权被宣告无效的，专利权人不得就该专利与他人订立专利实施许可合同。"
+      },
+      "params": { "appliesTo": ["LICENSE"], "category": "license_scope" },
+      "evidenceAnchor": { "fileRole": "contract-draft", "locateBy": ["section", "clause"] },
+      "literalDiffTemplate": "合同未约定核心专利被宣告无效或技术秘密非因被许可人过错进入公有领域后的费用扣减或终止机制。"
+    },
+    {
+      "id": "TT-013",
+      "title": "许可/转让交付物验收标准与技术指导义务不量化",
+      "severity": "warn",
+      "checkMode": "deterministic",
+      "requiredCapabilities": [],
+      "basis": {
+        "sourceId": "cn-civil-code-2020",
+        "clause": "第八百六十六条",
+        "kind": "derived-from-principle",
+        "excerpt": "技术许可合同的许可人应当按照约定许可被许可人实施专利或者使用技术秘密，交付实施专利或者使用技术秘密有关的技术资料，提供必要的技术指导。"
+      },
+      "params": { "appliesTo": ["ASSIGNMENT", "LICENSE", "CO_DEV"], "category": "license_scope" },
+      "evidenceAnchor": { "fileRole": "contract-draft", "locateBy": ["section", "clause"] },
+      "literalDiffTemplate": "技术资料清单、中试/性能验收指标、验收周期与逾期视为验收机制未量化。"
+    },
+    {
+      "id": "TT-014",
+      "title": "提成基数（净销售额/毛利/出厂价）定义与扣除项不明确",
+      "severity": "warn",
+      "checkMode": "deterministic",
+      "requiredCapabilities": [],
+      "basis": {
+        "sourceId": "cn-civil-code-2020",
+        "clause": "第八百四十六条",
+        "kind": "derived-from-principle",
+        "excerpt": "技术合同价款、报酬或者使用费的支付方式由当事人约定，可以采取一次总算、一次总付或者一次总算、分期支付，也可以采取提成支付或者提成支付附加预付入门费的方式。"
+      },
+      "params": { "appliesTo": ["ASSIGNMENT", "LICENSE"], "category": "revenue" },
+      "evidenceAnchor": { "fileRole": "contract-draft", "locateBy": ["section", "clause"] },
+      "literalDiffTemplate": "约定按销售额或利润提成时，未清晰界定净销售额计算口径、允许扣除项及关联交易定价原则。"
+    },
+    {
+      "id": "TT-015",
+      "title": "提成合同缺少财务审计权与账簿查阅条款",
+      "severity": "warn",
+      "checkMode": "deterministic",
+      "requiredCapabilities": [],
+      "basis": {
+        "sourceId": "cn-civil-code-2020",
+        "clause": "第八百四十六条",
+        "kind": "derived-from-principle",
+        "excerpt": "约定提成支付的，当事人应当在合同中约定查阅有关会计账目的办法。"
+      },
+      "params": { "appliesTo": ["ASSIGNMENT", "LICENSE"], "category": "revenue", "stanceFocus": "INSTITUTE_LICENSOR" },
+      "evidenceAnchor": { "fileRole": "contract-draft", "locateBy": ["section", "clause"] },
+      "literalDiffTemplate": "存在提成支付条款但未约定许可方/转让方定期委托第三方审计销售账簿及偏差超阈值的审计费承担规则。"
+    },
+    {
+      "id": "TT-016",
+      "title": "独占/排他许可缺少最低保底提成或未实施回购/转普通许可机制",
+      "severity": "warn",
+      "checkMode": "deterministic",
+      "requiredCapabilities": [],
+      "basis": {
+        "sourceId": "cn-tech-transfer-law-2015",
+        "clause": "第十八条",
+        "kind": "derived-from-principle",
+        "excerpt": "科技成果转化应当促进科技成果产业化，防止技术被圈占闲置。"
+      },
+      "params": { "appliesTo": ["LICENSE"], "category": "revenue", "stanceFocus": "INSTITUTE_LICENSOR" },
+      "evidenceAnchor": { "fileRole": "contract-draft", "locateBy": ["section", "clause"] },
+      "literalDiffTemplate": "独占或排他许可未设年度最低提成额（Minimum Royalty）或逾期未产业化转普通许可/解除机制，存在技术被雪藏风险。"
+    },
+    {
+      "id": "TT-017",
+      "title": "财税〔2016〕36号技术转让/开发增值税免税与同票及技术合同认定登记陷阱",
+      "severity": "warn",
+      "checkMode": "deterministic",
+      "requiredCapabilities": [],
+      "basis": {
+        "sourceId": "cn-caishui-2016-36",
+        "clause": "附件3第一条第（二十六）项",
+        "kind": "derived-from-principle",
+        "excerpt": "纳税人提供技术转让、技术开发和与之相关的技术咨询、技术服务免征增值税；与之相关的技术咨询、技术服务应当与技术转让、技术开发业务在同一张发票上开具。"
+      },
+      "params": { "appliesTo": ["ASSIGNMENT", "LICENSE", "CO_DEV"], "category": "revenue" },
+      "evidenceAnchor": { "fileRole": "contract-draft", "locateBy": ["section", "clause"] },
+      "literalDiffTemplate": "合同包含技术转让/开发及配套技术咨询服务，但未约定科技主管部门技术合同认定登记义务，或未提示配套咨询服务须在同一张发票开具方可适用财税〔2016〕36号增值税免税。"
+    },
+    {
+      "id": "TT-018",
+      "title": "职务科技成果作价入股/赋权：未明确股权定价、反稀释及科研团队持股比例",
+      "severity": "warn",
+      "checkMode": "deterministic",
+      "requiredCapabilities": [],
+      "basis": {
+        "sourceId": "cn-tech-transfer-law-2015",
+        "clause": "第四十五条",
+        "kind": "derived-from-principle",
+        "excerpt": "以科技成果作价投资实施转化的，从该项科技成果形成的股份或者出资比例中提取不低于百分之五十的比例给予重要贡献人员奖励。"
+      },
+      "params": { "appliesTo": ["EQUITY_EMPOWERMENT"], "category": "revenue" },
+      "evidenceAnchor": { "fileRole": "contract-draft", "locateBy": ["section", "clause"] },
+      "literalDiffTemplate": "作价入股/赋权合同未明确评估/协议定价及公示程序、科研团队不低于50%奖励比例（或单位规定比例）及后续融资反稀释保护。"
+    },
+    {
+      "id": "TT-019",
+      "title": "财政资金资助项目未提示《科技进步法》第32条政府介入权与转化期限",
+      "severity": "warn",
+      "checkMode": "deterministic",
+      "requiredCapabilities": [],
+      "basis": {
+        "sourceId": "cn-st-progress-law-2021",
+        "clause": "第三十二条",
+        "kind": "derived-from-principle",
+        "excerpt": "利用财政性资金设立的科学技术基金项目或者科学技术计划项目所形成的技术成果，在合理期限内没有实施且无正当理由的，国家可以无偿实施，也可以许可他人有偿实施或者无偿实施。"
+      },
+      "params": { "appliesTo": ["ASSIGNMENT", "LICENSE", "CO_DEV", "EQUITY_EMPOWERMENT"], "category": "compliance" },
+      "evidenceAnchor": { "fileRole": "contract-draft", "locateBy": ["section", "clause"] },
+      "literalDiffTemplate": "成果源自国家/地方财政资助项目时，合同未披露政府无偿实施/介入权及合理期限内实施义务。"
+    },
+    {
+      "id": "TT-020",
+      "title": "跨境技术许可/转让未核查 2026 年商务部/科技部 48 号公告前置登记与出口管制",
+      "severity": "error",
+      "checkMode": "deterministic",
+      "requiredCapabilities": [],
+      "basis": {
+        "sourceId": "cn-mofcom-most-2026-48",
+        "clause": "第一条",
+        "kind": "explicit-statute",
+        "excerpt": "涉及人工智能、生物医药、光伏等清单所列敏感技术跨境转移或对外许可的，应当在协议生效或技术交付前履行临时前置登记及技术出口管理手续。"
+      },
+      "exceptionLogic": { "paramEq": { "key": "isDomesticOnly", "value": true } },
+      "params": { "appliesTo": ["ASSIGNMENT", "LICENSE", "CO_DEV", "EQUITY_EMPOWERMENT"], "category": "compliance" },
+      "evidenceAnchor": { "fileRole": "contract-draft", "locateBy": ["section", "clause"] },
+      "literalDiffTemplate": "检出跨境主体或境外实施/数据出境语境，但合同未约定 2026 年商务部/科技部 48 号公告技术出口前置登记及出口许可作为生效/交割先决条件。"
+    },
+    {
+      "id": "TT-021",
+      "title": "保密信息定义、载体标识及法定例外情形缺失",
+      "severity": "warn",
+      "checkMode": "deterministic",
+      "requiredCapabilities": [],
+      "basis": {
+        "sourceId": "cn-civil-code-2020",
+        "clause": "第八百四十五条",
+        "kind": "derived-from-principle",
+        "excerpt": "技术合同应当明确约定技术情报和资料的保密范围、期限及各方保密责任。"
+      },
+      "params": { "appliesTo": ["ASSIGNMENT", "LICENSE", "CO_DEV", "EQUITY_EMPOWERMENT"], "category": "confidentiality" },
+      "evidenceAnchor": { "fileRole": "contract-draft", "locateBy": ["section", "clause"] },
+      "literalDiffTemplate": "保密条款未界定保密信息范围及法定例外（已公开、独立开发、司法/监管强制披露），存在履行争议。"
+    },
+    {
+      "id": "TT-022",
+      "title": "保密期限与合同终止后存续条款缺失（核心技术秘密应持续至公开之日）",
+      "severity": "warn",
+      "checkMode": "deterministic",
+      "requiredCapabilities": [],
+      "basis": {
+        "sourceId": "cn-aucl-2025",
+        "clause": "第十条",
+        "kind": "derived-from-principle",
+        "excerpt": "商业秘密是指不为公众所知悉、具有商业价值并经权利人采取相应保密措施的技术信息、经营信息等商业信息。"
+      },
+      "params": { "appliesTo": ["ASSIGNMENT", "LICENSE", "CO_DEV", "EQUITY_EMPOWERMENT"], "category": "confidentiality" },
+      "evidenceAnchor": { "fileRole": "contract-draft", "locateBy": ["section", "clause"] },
+      "literalDiffTemplate": "未约定合同解除/终止后保密义务继续有效，或对核心技术秘密设定过短的固定保密年限。"
+    },
+    {
+      "id": "TT-023",
+      "title": "商业秘密法条引用过时：引用原《反不正当竞争法》第9条而非 2025 修订第10条",
+      "severity": "warn",
+      "checkMode": "deterministic",
+      "requiredCapabilities": [],
+      "basis": {
+        "sourceId": "cn-aucl-2025",
+        "clause": "第十条",
+        "kind": "derived-from-principle",
+        "excerpt": "2025年修订的《中华人民共和国反不正当竞争法》将商业秘密保护条款调整至第十条。"
+      },
+      "params": { "appliesTo": ["ASSIGNMENT", "LICENSE", "CO_DEV", "EQUITY_EMPOWERMENT"], "category": "confidentiality" },
+      "evidenceAnchor": { "fileRole": "contract-draft", "locateBy": ["line", "matchedText"] },
+      "literalDiffTemplate": "合同文本引用了旧版《反不正当竞争法》第九条，建议更新为 2025 年修订版第十条。"
+    },
+    {
+      "id": "TT-024",
+      "title": "研发过程数据与失败实验数据（Negative Data）保密及归属未界定",
+      "severity": "warn",
+      "checkMode": "deterministic",
+      "requiredCapabilities": [],
+      "basis": {
+        "sourceId": "cn-aucl-2025",
+        "clause": "第十条",
+        "kind": "derived-from-principle",
+        "excerpt": "具有商业价值并采取相应保密措施的技术信息，包括实验数据与失败路径记录，依法受商业秘密保护。"
+      },
+      "params": { "appliesTo": ["CO_DEV", "LICENSE", "EQUITY_EMPOWERMENT"], "category": "confidentiality" },
+      "evidenceAnchor": { "fileRole": "contract-draft", "locateBy": ["section", "clause"] },
+      "literalDiffTemplate": "合同仅约定最终成功成果归属，未对研发原始记录、参数与失败实验数据（Negative Data）的归属和保密作出约定。"
+    },
+    {
+      "id": "TT-025",
+      "title": "学术论文发表与专利申请前脱敏审阅窗口期（30~60日）缺失",
+      "severity": "warn",
+      "checkMode": "deterministic",
+      "requiredCapabilities": [],
+      "basis": {
+        "sourceId": "cn-civil-code-2020",
+        "clause": "第八百四十五条",
+        "kind": "derived-from-principle",
+        "excerpt": "当事人应当协调学术发表与申请专利、保护技术秘密之间的保密窗口期，避免丧失新颖性。"
+      },
+      "params": { "appliesTo": ["CO_DEV", "LICENSE", "EQUITY_EMPOWERMENT"], "category": "confidentiality" },
+      "evidenceAnchor": { "fileRole": "contract-draft", "locateBy": ["section", "clause"] },
+      "literalDiffTemplate": "涉及高校/院所合作时，未约定发表论文或答辩前30~60日提前通知对方进行专利申请与商业秘密脱敏审查。"
+    },
+    {
+      "id": "TT-026",
+      "title": "第三方知识产权侵权抗辩责任与赔偿上限未界定",
+      "severity": "warn",
+      "checkMode": "deterministic",
+      "requiredCapabilities": [],
+      "basis": {
+        "sourceId": "cn-civil-code-2020",
+        "clause": "第八百七十四条",
+        "kind": "derived-from-principle",
+        "excerpt": "受让人或者被许可人按照约定实施专利、使用技术秘密侵害他人合法权益的，由让与人或者许可人承担责任，但是当事人另有约定的除外。"
+      },
+      "params": { "appliesTo": ["ASSIGNMENT", "LICENSE"], "category": "liability" },
+      "evidenceAnchor": { "fileRole": "contract-draft", "locateBy": ["section", "clause"] },
+      "literalDiffTemplate": "未对实施标的侵害第三方专利时的抗辩主导权及赔偿上限作出约定（法定默认由让与人/许可人承担全责）。"
+    },
+    {
+      "id": "TT-027",
+      "title": "违约金计算方式、单方解除条件与争议解决管辖约定不完整",
+      "severity": "warn",
+      "checkMode": "deterministic",
+      "requiredCapabilities": [],
+      "basis": {
+        "sourceId": "cn-civil-code-2020",
+        "clause": "第八百四十五条",
+        "kind": "derived-from-principle",
+        "excerpt": "技术合同应当明确约定违约金或者损失赔偿的计算方法以及解决争议的方法。"
+      },
+      "params": { "appliesTo": ["ASSIGNMENT", "LICENSE", "CO_DEV", "EQUITY_EMPOWERMENT"], "category": "liability" },
+      "evidenceAnchor": { "fileRole": "contract-draft", "locateBy": ["section", "clause"] },
+      "literalDiffTemplate": "违约责任未量化或争议解决未明确约定有管辖权的知识产权法院/仲裁机构。"
+    },
+    {
+      "id": "TT-028",
+      "title": "DOCX 合同检测到隐藏文字（w:vanish）或未接受修订注入风险",
+      "severity": "error",
+      "checkMode": "deterministic",
+      "requiredCapabilities": ["docx_properties"],
+      "basis": {
+        "sourceId": "cn-civil-code-2020",
+        "clause": "第五百零九条",
+        "kind": "explicit-statute",
+        "excerpt": "当事人应当遵循诚信原则，根据合同的性质、目的和交易习惯履行通知、协助、保密等义务。"
+      },
+      "params": { "appliesTo": ["ASSIGNMENT", "LICENSE", "CO_DEV", "EQUITY_EMPOWERMENT"], "category": "integrity" },
+      "evidenceAnchor": { "fileRole": "contract-docx", "locateBy": ["entryPath", "xmlTag"] },
+      "literalDiffTemplate": "在 DOCX 合同 XML 中检测到隐藏字符（w:vanish）或未清理修订标记，请务必先展开核对全部隐藏条款再签署。"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 {
   "name": "dsh-rulepacks",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "description": "Declarative, Git-reviewable compliance rule packs (rulepack-spec v0.1)",
@@ -8,7 +8,10 @@
   "scripts": {
     "validate:nsfc": "node scripts/validate-pack.mjs packs/pack-cn-nsfc-form",
     "validate:archive": "node scripts/validate-pack.mjs packs/pack-cn-archive",
-    "validate:all": "npm run validate:nsfc && npm run validate:archive",
+    "validate:dlp": "node scripts/validate-pack.mjs packs/pack-cn-sensitive-dlp",
+    "validate:tech-transfer": "node scripts/validate-pack.mjs packs/pack-cn-tech-transfer",
+    "validate:ai-copyright": "node scripts/validate-pack.mjs packs/pack-ai-training-copyright",
+    "validate:all": "node scripts/validate-pack.mjs packs/pack-cn-nsfc-form && node scripts/validate-pack.mjs packs/pack-cn-archive && node scripts/validate-pack.mjs packs/pack-cn-sensitive-dlp && node scripts/validate-pack.mjs packs/pack-cn-tech-transfer && node scripts/validate-pack.mjs packs/pack-ai-training-copyright",
     "checksums:update": "node scripts/update-checksums.mjs",
     "test": "node --test"
   },
