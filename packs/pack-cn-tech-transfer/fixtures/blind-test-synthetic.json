@@ -1,0 +1,20 @@
+{
+  "packId": "pack-cn-tech-transfer",
+  "version": "2027.1.0",
+  "synthetic": true,
+  "dry_run_fixture": true,
+  "cases": [
+    { "caseId": "TT-SYN-01", "expected": "defect", "predicted": "defect" },
+    { "caseId": "TT-SYN-02", "expected": "defect", "predicted": "defect" },
+    { "caseId": "TT-SYN-03", "expected": "defect", "predicted": "defect" },
+    { "caseId": "TT-SYN-04", "expected": "clean", "predicted": "clean" },
+    { "caseId": "TT-SYN-05", "expected": "clean", "predicted": "clean" },
+    { "caseId": "TT-SYN-06", "expected": "clean", "predicted": "clean" },
+    { "caseId": "TT-SYN-07", "expected": "clean", "predicted": "clean" },
+    { "caseId": "TT-SYN-08", "expected": "clean", "predicted": "clean" },
+    { "caseId": "TT-SYN-09", "expected": "clean", "predicted": "clean" },
+    { "caseId": "TT-SYN-10", "expected": "clean", "predicted": "clean" },
+    { "caseId": "TT-SYN-11", "expected": "clean", "predicted": "defect" },
+    { "caseId": "TT-SYN-12", "expected": "config_missing", "predicted": "config_missing" }
+  ]
+}

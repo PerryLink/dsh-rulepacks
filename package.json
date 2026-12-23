@@ -13,6 +13,8 @@
     "validate:ai-copyright": "node scripts/validate-pack.mjs packs/pack-ai-training-copyright",
     "validate:all": "node scripts/validate-pack.mjs packs/pack-cn-nsfc-form && node scripts/validate-pack.mjs packs/pack-cn-archive && node scripts/validate-pack.mjs packs/pack-cn-sensitive-dlp && node scripts/validate-pack.mjs packs/pack-cn-tech-transfer && node scripts/validate-pack.mjs packs/pack-ai-training-copyright",
     "checksums:update": "node scripts/update-checksums.mjs",
+    "eval:fpr": "node scripts/eval-fpr.mjs",
+    "eval:all": "node scripts/eval-fpr.mjs packs/pack-cn-nsfc-form/fixtures/blind-test-synthetic.json --max-fpr 0.15 && node scripts/eval-fpr.mjs packs/pack-cn-archive/fixtures/blind-test-synthetic.json --max-fpr 0.15 && node scripts/eval-fpr.mjs packs/pack-cn-sensitive-dlp/fixtures/blind-test-synthetic.json --max-fpr 0.15 && node scripts/eval-fpr.mjs packs/pack-cn-tech-transfer/fixtures/blind-test-synthetic.json --max-fpr 0.15 && node scripts/eval-fpr.mjs packs/pack-ai-training-copyright/fixtures/blind-test-synthetic.json --max-fpr 0.15",
     "test": "node --test"
   },
   "engines": {

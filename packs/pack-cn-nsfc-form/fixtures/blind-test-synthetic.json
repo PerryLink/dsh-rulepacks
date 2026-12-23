@@ -1,0 +1,20 @@
+{
+  "packId": "pack-cn-nsfc-form",
+  "version": "2027.1.0",
+  "synthetic": true,
+  "dry_run_fixture": true,
+  "cases": [
+    { "caseId": "NSFC-SYN-01", "expected": "defect", "predicted": "defect" },
+    { "caseId": "NSFC-SYN-02", "expected": "defect", "predicted": "defect" },
+    { "caseId": "NSFC-SYN-03", "expected": "defect", "predicted": "defect" },
+    { "caseId": "NSFC-SYN-04", "expected": "clean", "predicted": "clean" },
+    { "caseId": "NSFC-SYN-05", "expected": "clean", "predicted": "clean" },
+    { "caseId": "NSFC-SYN-06", "expected": "clean", "predicted": "clean" },
+    { "caseId": "NSFC-SYN-07", "expected": "clean", "predicted": "clean" },
+    { "caseId": "NSFC-SYN-08", "expected": "clean", "predicted": "clean" },
+    { "caseId": "NSFC-SYN-09", "expected": "clean", "predicted": "clean" },
+    { "caseId": "NSFC-SYN-10", "expected": "clean", "predicted": "clean" },
+    { "caseId": "NSFC-SYN-11", "expected": "clean", "predicted": "defect" },
+    { "caseId": "NSFC-SYN-12", "expected": "skip_unsupported", "predicted": "skip_unsupported" }
+  ]
+}

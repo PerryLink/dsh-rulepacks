@@ -1,0 +1,23 @@
+{
+  "packId": "pack-cn-archive",
+  "version": "2027.1.0",
+  "synthetic": true,
+  "description": "Synthetic Q3 blind-eval baseline (not real archive records) covering defect, clean, and honest-degradation states under the <15% FPR gate.",
+  "cases": [
+    { "caseId": "ARC-SYN-01", "ruleId": "AR-001", "expected": "defect", "predicted": "defect" },
+    { "caseId": "ARC-SYN-02", "ruleId": "AR-002", "expected": "defect", "predicted": "defect" },
+    { "caseId": "ARC-SYN-03", "ruleId": "AR-003", "expected": "clean", "predicted": "clean" },
+    { "caseId": "ARC-SYN-04", "ruleId": "AR-004", "expected": "clean", "predicted": "defect" },
+    { "caseId": "ARC-SYN-05", "ruleId": "AR-005", "expected": "skip_unsupported", "predicted": "skip_unsupported" },
+    { "caseId": "ARC-SYN-06", "ruleId": "AR-006", "expected": "skip_unsupported", "predicted": "skip_unsupported" },
+    { "caseId": "ARC-SYN-07", "ruleId": "AR-007", "expected": "config_missing", "predicted": "config_missing" },
+    { "caseId": "ARC-SYN-08", "ruleId": "AR-008", "expected": "clean", "predicted": "clean" },
+    { "caseId": "ARC-SYN-09", "ruleId": "AR-009", "expected": "clean", "predicted": "clean" },
+    { "caseId": "ARC-SYN-10", "ruleId": "AR-010", "expected": "defect", "predicted": "defect" },
+    { "caseId": "ARC-SYN-11", "ruleId": "AR-011", "expected": "clean", "predicted": "clean" },
+    { "caseId": "ARC-SYN-12", "ruleId": "AR-012", "expected": "clean", "predicted": "clean" },
+    { "caseId": "ARC-SYN-13", "ruleId": "AR-013", "expected": "clean", "predicted": "clean" },
+    { "caseId": "ARC-SYN-14", "ruleId": "AR-014", "expected": "clean", "predicted": "clean" },
+    { "caseId": "ARC-SYN-15", "ruleId": "AR-015", "expected": "clean", "predicted": "clean" }
+  ]
+}

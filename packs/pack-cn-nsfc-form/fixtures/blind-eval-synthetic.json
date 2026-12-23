@@ -1,0 +1,23 @@
+{
+  "packId": "pack-cn-nsfc-form",
+  "version": "2027.1.0",
+  "synthetic": true,
+  "description": "Synthetic Q3 blind-eval baseline (not real applicant data) covering defect, clean, and honest-degradation states under the <15% FPR gate.",
+  "cases": [
+    { "caseId": "NSFC-SYN-01", "ruleId": "NF-002", "expected": "defect", "predicted": "defect" },
+    { "caseId": "NSFC-SYN-02", "ruleId": "NF-003", "expected": "defect", "predicted": "defect" },
+    { "caseId": "NSFC-SYN-03", "ruleId": "NF-004", "expected": "clean", "predicted": "clean" },
+    { "caseId": "NSFC-SYN-04", "ruleId": "NF-004", "expected": "clean", "predicted": "defect" },
+    { "caseId": "NSFC-SYN-05", "ruleId": "NF-005", "expected": "skip_unsupported", "predicted": "skip_unsupported" },
+    { "caseId": "NSFC-SYN-06", "ruleId": "NF-006", "expected": "skip_unsupported", "predicted": "skip_unsupported" },
+    { "caseId": "NSFC-SYN-07", "ruleId": "NF-009", "expected": "config_missing", "predicted": "config_missing" },
+    { "caseId": "NSFC-SYN-08", "ruleId": "NF-010", "expected": "config_missing", "predicted": "config_missing" },
+    { "caseId": "NSFC-SYN-09", "ruleId": "NF-010", "expected": "clean", "predicted": "clean" },
+    { "caseId": "NSFC-SYN-10", "ruleId": "NF-011", "expected": "defect", "predicted": "defect" },
+    { "caseId": "NSFC-SYN-11", "ruleId": "NF-011", "expected": "clean", "predicted": "clean" },
+    { "caseId": "NSFC-SYN-12", "ruleId": "NF-012", "expected": "clean", "predicted": "clean" },
+    { "caseId": "NSFC-SYN-13", "ruleId": "NF-013", "expected": "clean", "predicted": "clean" },
+    { "caseId": "NSFC-SYN-14", "ruleId": "NF-014", "expected": "clean", "predicted": "clean" },
+    { "caseId": "NSFC-SYN-15", "ruleId": "NF-015", "expected": "clean", "predicted": "clean" }
+  ]
+}

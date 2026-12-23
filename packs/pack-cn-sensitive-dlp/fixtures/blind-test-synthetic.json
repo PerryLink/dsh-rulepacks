@@ -1,0 +1,21 @@
+{
+  "packId": "pack-cn-sensitive-dlp",
+  "version": "2027.1.0",
+  "synthetic": true,
+  "dry_run_fixture": true,
+  "cases": [
+    { "caseId": "DLP-SYN-01", "expected": "defect", "predicted": "defect" },
+    { "caseId": "DLP-SYN-02", "expected": "defect", "predicted": "defect" },
+    { "caseId": "DLP-SYN-03", "expected": "defect", "predicted": "defect" },
+    { "caseId": "DLP-SYN-04", "expected": "clean", "predicted": "clean" },
+    { "caseId": "DLP-SYN-05", "expected": "clean", "predicted": "clean" },
+    { "caseId": "DLP-SYN-06", "expected": "clean", "predicted": "clean" },
+    { "caseId": "DLP-SYN-07", "expected": "clean", "predicted": "clean" },
+    { "caseId": "DLP-SYN-08", "expected": "clean", "predicted": "clean" },
+    { "caseId": "DLP-SYN-09", "expected": "clean", "predicted": "clean" },
+    { "caseId": "DLP-SYN-10", "expected": "clean", "predicted": "clean" },
+    { "caseId": "DLP-SYN-11", "expected": "clean", "predicted": "defect" },
+    { "caseId": "DLP-SYN-12", "expected": "skip_unsupported", "predicted": "skip_unsupported" },
+    { "caseId": "DLP-SYN-13", "expected": "skip_exception", "predicted": "skip_exception" }
+  ]
+}
