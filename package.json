@@ -9,7 +9,8 @@
     "validate:nsfc": "node scripts/validate-pack.mjs packs/pack-cn-nsfc-form",
     "validate:archive": "node scripts/validate-pack.mjs packs/pack-cn-archive",
     "validate:all": "npm run validate:nsfc && npm run validate:archive",
-    "checksums:update": "node scripts/update-checksums.mjs"
+    "checksums:update": "node scripts/update-checksums.mjs",
+    "test": "node --test"
   },
   "engines": {
     "node": ">=20"
