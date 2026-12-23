@@ -1,0 +1,17 @@
+{
+  "schema": "rulepack-manifest/0.1",
+  "packId": "pack-cn-archive",
+  "version": "2027.1.0",
+  "domain": "archive",
+  "jurisdiction": [
+    "CN"
+  ],
+  "minEngineVersion": ">=0.4.0",
+  "license": "Apache-2.0",
+  "executable": false,
+  "containsClassifiedMaterial": false,
+  "checksums": {
+    "sources/sources.json": "sha256:dcbe8e5a15e22abcf64376c7418d0231cee4d37807966b0f26a431c922613073",
+    "rules/core.json": "sha256:fbd986d9bee598e1e71813a09a6e629754b8670365f2d94ee261956c945620b9"
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "description": "缺少“研究基础”章节的正例（应触发 NF-010 error）",
+  "sections": ["基本信息", "立项依据", "研究内容"],
+  "expectedHits": ["NF-010"]
+}

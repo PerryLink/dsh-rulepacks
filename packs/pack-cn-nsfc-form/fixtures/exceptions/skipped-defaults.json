@@ -1,0 +1,8 @@
+{
+  "description": "开启 skipIdentityHintChecks 例外且未配置 maxPages 时应诚实进 skipped",
+  "params": {
+    "skipIdentityHintChecks": true,
+    "maxPages": null
+  },
+  "expectedSkipped": ["NF-001", "NF-015"]
+}

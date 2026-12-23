@@ -1,0 +1,82 @@
+{
+  "sources": [
+    {
+      "sourceId": "cn-archive-law-2020",
+      "document": "《中华人民共和国档案法》",
+      "number": "2020年修订（主席令第四十七号）",
+      "docType": "law",
+      "copyrightTier": "public_domain",
+      "effectiveFrom": "2021-01-01",
+      "effectiveTo": null,
+      "reviewCycleDays": 730,
+      "lastVerifiedAt": "2026-12-23",
+      "supersedes": [],
+      "officialUrl": null
+    },
+    {
+      "sourceId": "cn-archive-reg-772",
+      "document": "《中华人民共和国档案法实施条例》",
+      "number": "国务院令第772号",
+      "docType": "administrative_regulation",
+      "copyrightTier": "public_domain",
+      "effectiveFrom": "2024-03-01",
+      "effectiveTo": null,
+      "reviewCycleDays": 365,
+      "lastVerifiedAt": "2026-12-23",
+      "supersedes": ["cn-archive-reg-1999"],
+      "officialUrl": null
+    },
+    {
+      "sourceId": "saac-order-8",
+      "document": "《机关文件材料归档范围和文书档案保管期限规定》",
+      "number": "国家档案局令第8号",
+      "docType": "departmental_rule",
+      "copyrightTier": "public_domain",
+      "effectiveFrom": "2006-12-18",
+      "effectiveTo": null,
+      "reviewCycleDays": 365,
+      "lastVerifiedAt": "2026-12-23",
+      "supersedes": [],
+      "officialUrl": null
+    },
+    {
+      "sourceId": "saac-order-10",
+      "document": "《企业文件材料归档范围和档案保管期限规定》",
+      "number": "国家档案局令第10号",
+      "docType": "departmental_rule",
+      "copyrightTier": "public_domain",
+      "effectiveFrom": "2013-02-01",
+      "effectiveTo": null,
+      "reviewCycleDays": 365,
+      "lastVerifiedAt": "2026-12-23",
+      "supersedes": [],
+      "officialUrl": null
+    },
+    {
+      "sourceId": "dat-22-2015",
+      "document": "《归档文件整理规则》",
+      "number": "DA/T 22—2015",
+      "docType": "industry_standard",
+      "copyrightTier": "metadata_only",
+      "effectiveFrom": "2016-01-01",
+      "effectiveTo": null,
+      "reviewCycleDays": 365,
+      "lastVerifiedAt": "2026-12-23",
+      "supersedes": [],
+      "officialUrl": null
+    },
+    {
+      "sourceId": "dat-70-2018",
+      "document": "《文书类电子档案检测一般要求》",
+      "number": "DA/T 70—2018",
+      "docType": "industry_standard",
+      "copyrightTier": "metadata_only",
+      "effectiveFrom": "2019-01-01",
+      "effectiveTo": null,
+      "reviewCycleDays": 365,
+      "lastVerifiedAt": "2026-12-23",
+      "supersedes": [],
+      "officialUrl": null
+    }
+  ]
+}

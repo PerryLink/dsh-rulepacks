@@ -1,0 +1,8 @@
+{
+  "description": "跨卷允许重复例外触发 AR-002 跳过，且纯文本宿主缺少二进制能力时 AR-010 诚实输出 SKIPPED_UNSUPPORTED",
+  "params": {
+    "allowDuplicateCrossVolume": true
+  },
+  "hostCapabilities": [],
+  "expectedSkipped": ["AR-001", "AR-002", "AR-010"]
+}

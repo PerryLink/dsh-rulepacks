@@ -1,0 +1,2 @@
+# Preserve exact byte content for SHA-256 verified rulepack files across Windows and Linux
+packs/** -text

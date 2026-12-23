@@ -1,0 +1,264 @@
+{
+  "packId": "pack-cn-nsfc-form",
+  "version": "2027.1.0",
+  "rules": [
+    {
+      "id": "NF-001",
+      "title": "身份线索词名单未配置时，相关检查无法执行",
+      "severity": "warn",
+      "checkMode": "deterministic",
+      "requiredCapabilities": [],
+      "basis": {
+        "sourceId": "cn-nsfc-reg-796",
+        "clause": "第二十一条",
+        "kind": "derived-from-principle",
+        "excerpt": "基金管理机构工作人员、评审专家均应当依法承担保密义务，不得以任何方式披露未公开的评审专家的基本情况、评审意见、评审结果等与评审有关的信息。"
+      },
+      "params": {},
+      "evidenceAnchor": { "fileRole": "nsfc-application-draft", "locateBy": ["config"] },
+      "literalDiffTemplate": "未配置任何身份线索词名单，NF-002~NF-009、NF-013 诚实记入 skipped，避免将未运行误读为无问题。",
+      "note": "元规则：名单属于机构配置，不随规则包分发。"
+    },
+    {
+      "id": "NF-002",
+      "title": "正文中出现申请人姓名（提示，非法定要求）",
+      "severity": "warn",
+      "checkMode": "deterministic",
+      "requiredCapabilities": [],
+      "basis": {
+        "sourceId": "cn-nsfc-reg-796",
+        "clause": "第二十一条",
+        "kind": "derived-from-principle",
+        "excerpt": "基金管理机构工作人员、评审专家均应当依法承担保密义务，不得以任何方式披露未公开的评审专家的基本情况、评审意见、评审结果等与评审有关的信息。"
+      },
+      "exceptionLogic": { "paramEq": { "key": "skipIdentityHintChecks", "value": true } },
+      "params": { "roster": "authorNames", "allowList": [] },
+      "evidenceAnchor": { "fileRole": "nsfc-application-draft", "locateBy": ["line", "matchedText"] },
+      "literalDiffTemplate": "第 {{line}} 行出现配置的申请人姓名线索「{{matchedText}}」（技术性提示，非法定禁止要求）。",
+      "note": "无现行明文要求申请书正文不得出现申请人姓名，仅供人工自查。"
+    },
+    {
+      "id": "NF-003",
+      "title": "正文中出现依托单位名称（提示，非法定要求）",
+      "severity": "warn",
+      "checkMode": "deterministic",
+      "requiredCapabilities": [],
+      "basis": {
+        "sourceId": "cn-nsfc-reg-796",
+        "clause": "第二十一条",
+        "kind": "derived-from-principle",
+        "excerpt": "基金管理机构工作人员、评审专家均应当依法承担保密义务，不得以任何方式披露未公开的评审专家的基本情况、评审意见、评审结果等与评审有关的信息。"
+      },
+      "exceptionLogic": { "paramEq": { "key": "skipIdentityHintChecks", "value": true } },
+      "params": { "institutionNames": [] },
+      "evidenceAnchor": { "fileRole": "nsfc-application-draft", "locateBy": ["line", "matchedText"] },
+      "literalDiffTemplate": "第 {{line}} 行出现配置的依托单位线索「{{matchedText}}」（技术性提示，非法定禁止要求）。",
+      "note": "建议把常见院系、实验室、附属医院简写一并填入 institutionNames。"
+    },
+    {
+      "id": "NF-004",
+      "title": "正文中出现导师姓名（提示，与现行指南要求相反的场景需区分）",
+      "severity": "warn",
+      "checkMode": "deterministic",
+      "requiredCapabilities": [],
+      "basis": {
+        "sourceId": "cn-nsfc-reg-796",
+        "clause": "第二十一条",
+        "kind": "derived-from-principle",
+        "excerpt": "基金管理机构工作人员、评审专家均应当依法承担保密义务，不得以任何方式披露未公开的评审专家的基本情况、评审意见、评审结果等与评审有关的信息。"
+      },
+      "exceptionLogic": { "paramEq": { "key": "skipIdentityHintChecks", "value": true } },
+      "params": { "advisorNames": [] },
+      "evidenceAnchor": { "fileRole": "nsfc-application-draft", "locateBy": ["line", "matchedText"] },
+      "literalDiffTemplate": "第 {{line}} 行出现配置的导师姓名线索「{{matchedText}}」；注意年度指南要求如实填写导师姓名（见 NF-014），命中绝不代表有误。",
+      "note": "仅供人工区分某处提及是否构成身份线索。"
+    },
+    {
+      "id": "NF-005",
+      "title": "电子文档属性中的标题含身份线索词（技术性提示）",
+      "severity": "info",
+      "checkMode": "deterministic",
+      "requiredCapabilities": ["docx_properties"],
+      "basis": {
+        "sourceId": "cn-nsfc-reg-796",
+        "clause": "第二十一条",
+        "kind": "derived-from-principle",
+        "excerpt": "基金管理机构工作人员、评审专家均应当依法承担保密义务，不得以任何方式披露未公开的评审专家的基本情况、评审意见、评审结果等与评审有关的信息。"
+      },
+      "params": {},
+      "evidenceAnchor": { "fileRole": "nsfc-application-docx", "locateBy": ["property", "rawValue"] },
+      "literalDiffTemplate": "文档属性 title 含线索「{{rawValue}}」（技术性清理建议；宿主缺 docx_properties 能力时输出 SKIPPED_UNSUPPORTED）。",
+      "note": "现行国家文件未禁止文档属性含身份信息，属技术性清理建议。"
+    },
+    {
+      "id": "NF-006",
+      "title": "电子文档属性中的作者字段非空或含申请人姓名（技术性提示）",
+      "severity": "info",
+      "checkMode": "deterministic",
+      "requiredCapabilities": ["docx_properties"],
+      "basis": {
+        "sourceId": "cn-nsfc-reg-796",
+        "clause": "第二十一条",
+        "kind": "derived-from-principle",
+        "excerpt": "基金管理机构工作人员、评审专家均应当依法承担保密义务，不得以任何方式披露未公开的评审专家的基本情况、评审意见、评审结果等与评审有关的信息。"
+      },
+      "params": {},
+      "evidenceAnchor": { "fileRole": "nsfc-application-docx", "locateBy": ["property", "rawValue"] },
+      "literalDiffTemplate": "文档属性 author 为「{{rawValue}}」（仅为清理建议，非法定禁止）。",
+      "note": "基金委流程本身要求上传含署名的个人简历与代表作。"
+    },
+    {
+      "id": "NF-007",
+      "title": "电子文档属性中的单位字段含依托单位名称（技术性提示）",
+      "severity": "info",
+      "checkMode": "deterministic",
+      "requiredCapabilities": ["docx_properties"],
+      "basis": {
+        "sourceId": "cn-nsfc-reg-796",
+        "clause": "第二十一条",
+        "kind": "derived-from-principle",
+        "excerpt": "基金管理机构工作人员、评审专家均应当依法承担保密义务，不得以任何方式披露未公开的评审专家的基本情况、评审意见、评审结果等与评审有关的信息。"
+      },
+      "params": {},
+      "evidenceAnchor": { "fileRole": "nsfc-application-docx", "locateBy": ["property", "rawValue"] },
+      "literalDiffTemplate": "文档属性 company 为「{{rawValue}}」（仅为清理建议，非法定禁止）。",
+      "note": "同 NF-006。"
+    },
+    {
+      "id": "NF-008",
+      "title": "电子文档属性中的「最后修改者」含申请人姓名（技术性提示）",
+      "severity": "info",
+      "checkMode": "deterministic",
+      "requiredCapabilities": ["docx_properties"],
+      "basis": {
+        "sourceId": "cn-nsfc-reg-796",
+        "clause": "第二十一条",
+        "kind": "derived-from-principle",
+        "excerpt": "基金管理机构工作人员、评审专家均应当依法承担保密义务，不得以任何方式披露未公开的评审专家的基本情况、评审意见、评审结果等与评审有关的信息。"
+      },
+      "params": {},
+      "evidenceAnchor": { "fileRole": "nsfc-application-docx", "locateBy": ["property", "rawValue"] },
+      "literalDiffTemplate": "文档属性 lastModifiedBy 为「{{rawValue}}」（仅为清理建议，非法定禁止）。",
+      "note": "同 NF-006。"
+    },
+    {
+      "id": "NF-009",
+      "title": "按配置的行范围统计身份线索词出现位置",
+      "severity": "info",
+      "checkMode": "deterministic",
+      "requiredCapabilities": [],
+      "basis": {
+        "sourceId": "cn-nsfc-reg-796",
+        "clause": "第二十一条",
+        "kind": "derived-from-principle",
+        "excerpt": "基金管理机构工作人员、评审专家均应当依法承担保密义务，不得以任何方式披露未公开的评审专家的基本情况、评审意见、评审结果等与评审有关的信息。"
+      },
+      "params": { "coverLines": 0 },
+      "evidenceAnchor": { "fileRole": "nsfc-application-draft", "locateBy": ["lineRange", "count"] },
+      "literalDiffTemplate": "行范围 1..{{coverLines}} 内共出现 {{count}} 处身份线索词（仅作分布统计，coverLines=0 时进 skipped）。",
+      "note": "不假定任何机构模板的封面行数。"
+    },
+    {
+      "id": "NF-010",
+      "title": "材料长度应符合本机构配置的限额",
+      "severity": "info",
+      "checkMode": "deterministic",
+      "requiredCapabilities": [],
+      "basis": {
+        "sourceId": "cn-nsfc-reg-796",
+        "clause": "第十二条",
+        "kind": "institutional-configuration",
+        "excerpt": "申请人申请国家自然科学基金资助，应当以年度基金项目指南为基础确定研究项目，在规定期限内通过依托单位向基金管理机构提出书面申请。"
+      },
+      "params": { "maxLines": 0, "maxChars": 0 },
+      "evidenceAnchor": { "fileRole": "nsfc-application-draft", "locateBy": ["metric", "actualValue", "limit"] },
+      "literalDiffTemplate": "材料 {{metric}} 为 {{actualValue}}，超出配置上限 {{limit}}（限额为 0 时进 skipped，不硬编码年度数值）。",
+      "note": "页数与字数限额逐年变化，由使用方按当年指南配置。"
+    },
+    {
+      "id": "NF-011",
+      "title": "材料应包含本机构形式审查清单要求的条目",
+      "severity": "info",
+      "checkMode": "deterministic",
+      "requiredCapabilities": [],
+      "basis": {
+        "sourceId": "cn-nsfc-reg-796",
+        "clause": "第十条（二）",
+        "kind": "institutional-configuration",
+        "excerpt": "审核申请人或者项目负责人所提交材料的真实性、完整性和合法性；"
+      },
+      "params": { "require": [] },
+      "evidenceAnchor": { "fileRole": "nsfc-application-draft", "locateBy": ["label"] },
+      "literalDiffTemplate": "未检出本机构形式审查清单要求的字面条目「{{label}}」（require 为空时进 skipped）。",
+      "note": "仅做字面存在性检查，不判断栏目填写是否正确。"
+    },
+    {
+      "id": "NF-012",
+      "title": "声明已获得其他资助或重复申请时应包含披露说明",
+      "severity": "info",
+      "checkMode": "deterministic",
+      "requiredCapabilities": [],
+      "basis": {
+        "sourceId": "cn-nsfc-reg-796",
+        "clause": "第十二条",
+        "kind": "institutional-configuration",
+        "excerpt": "申请人申请基金资助的项目研究内容已获得其他资助的，应当在申请材料中说明资助情况。"
+      },
+      "params": { "markerPatterns": [], "requiredDisclosure": [] },
+      "evidenceAnchor": { "fileRole": "nsfc-application-draft", "locateBy": ["line", "missingDisclosure"] },
+      "literalDiffTemplate": "第 {{line}} 行命中延续/其他资助线索，但未检出配置的披露要素「{{missingDisclosure}}」（参数留空时进 skipped）。",
+      "note": "不假定判定词或具体披露清单。"
+    },
+    {
+      "id": "NF-013",
+      "title": "指定行范围内出现身份线索词",
+      "severity": "info",
+      "checkMode": "deterministic",
+      "requiredCapabilities": [],
+      "basis": {
+        "sourceId": "cn-nsfc-reg-796",
+        "clause": "第二十一条",
+        "kind": "derived-from-principle",
+        "excerpt": "基金管理机构工作人员、评审专家均应当依法承担保密义务，不得以任何方式披露未公开的评审专家的基本情况、评审意见、评审结果等与评审有关的信息。"
+      },
+      "params": { "patchedSections": [], "scopeFromLine": 0, "scopeToLine": 0 },
+      "evidenceAnchor": { "fileRole": "nsfc-application-draft", "locateBy": ["line", "matchedText"] },
+      "literalDiffTemplate": "指定行范围 {{scopeFromLine}}..{{scopeToLine}} 内第 {{line}} 行出现线索「{{matchedText}}」（仅作自查提示）。",
+      "note": "三项参数均需配置才执行。"
+    },
+    {
+      "id": "NF-014",
+      "title": "应如实填写研究生导师和博士后合作导师姓名",
+      "severity": "info",
+      "checkMode": "deterministic",
+      "requiredCapabilities": [],
+      "basis": {
+        "sourceId": "cn-nsfc-guide-2026",
+        "clause": "四（一）6",
+        "kind": "institutional-configuration",
+        "excerpt": "申请人应当如实填写研究生导师和博士后合作导师姓名，不得错填漏填。"
+      },
+      "params": { "advisorNames": [], "requireMention": false },
+      "evidenceAnchor": { "fileRole": "nsfc-application-draft", "locateBy": ["expectedAdvisor"] },
+      "literalDiffTemplate": "未检出要求如实填写的导师姓名「{{expectedAdvisor}}」（反向防漏填检查；须显式开启 requireMention）。",
+      "note": "依据为年度文件，须按当年指南复核。"
+    },
+    {
+      "id": "NF-015",
+      "title": "申请书不得含有涉密或敏感信息",
+      "severity": "info",
+      "checkMode": "deterministic",
+      "requiredCapabilities": [],
+      "basis": {
+        "sourceId": "cn-nsfc-guide-2026",
+        "clause": "一（二）1",
+        "kind": "direct",
+        "excerpt": "申请书中不得出现任何违反法律法规的内容，不得含有涉密信息或敏感信息。"
+      },
+      "params": { "secretTerms": [] },
+      "evidenceAnchor": { "fileRole": "nsfc-application-draft", "locateBy": ["line", "matchedTerm"] },
+      "literalDiffTemplate": "第 {{line}} 行命中本单位配置的敏感/涉密词表项「{{matchedTerm}}」，请立即按保密规定人工核查。",
+      "note": "本规则包不硬编码任何涉密词表，secretTerms 留空时进 skipped。"
+    }
+  ]
+}

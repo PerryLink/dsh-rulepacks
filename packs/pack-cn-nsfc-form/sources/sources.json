@@ -1,0 +1,30 @@
+{
+  "sources": [
+    {
+      "sourceId": "cn-nsfc-reg-796",
+      "document": "《国家自然科学基金条例》",
+      "number": "国务院令第796号",
+      "docType": "administrative_regulation",
+      "copyrightTier": "public_domain",
+      "effectiveFrom": "2025-01-01",
+      "effectiveTo": null,
+      "reviewCycleDays": 365,
+      "lastVerifiedAt": "2026-10-07",
+      "supersedes": ["cn-nsfc-reg-487"],
+      "officialUrl": null
+    },
+    {
+      "sourceId": "cn-nsfc-guide-2026",
+      "document": "《2026 年度国家自然科学基金项目指南·申请规定》",
+      "number": "2026 年度（逐年更新）",
+      "docType": "institutional_guideline",
+      "copyrightTier": "public_domain",
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": "2026-12-31",
+      "reviewCycleDays": 180,
+      "lastVerifiedAt": "2026-10-07",
+      "supersedes": [],
+      "officialUrl": null
+    }
+  ]
+}

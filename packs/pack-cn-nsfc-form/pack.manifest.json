@@ -1,0 +1,17 @@
+{
+  "schema": "rulepack-manifest/0.1",
+  "packId": "pack-cn-nsfc-form",
+  "version": "2027.1.0",
+  "domain": "research-grant-form",
+  "jurisdiction": [
+    "CN"
+  ],
+  "minEngineVersion": ">=0.4.0",
+  "license": "Apache-2.0",
+  "executable": false,
+  "containsClassifiedMaterial": false,
+  "checksums": {
+    "sources/sources.json": "sha256:eba4f4e87b1e9b4b4ebd748c4343d0cdabd0a8344ac59feb14f7902cb978c021",
+    "rules/core.json": "sha256:45dee6038809f2a74e137b8e4f7c4c2f97c86c067b283f8fdc4b770fd39892bb"
+  }
+}

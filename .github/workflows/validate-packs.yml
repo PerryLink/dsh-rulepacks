@@ -1,0 +1,20 @@
+name: Validate Rule Packs
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run static gates (RF-008 ~ RF-010 + checksums)
+        run: npm run validate:all

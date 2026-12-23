@@ -1,0 +1,17 @@
+{
+  "name": "dsh-rulepacks",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Declarative, Git-reviewable compliance rule packs (rulepack-spec v0.1)",
+  "license": "Apache-2.0",
+  "scripts": {
+    "validate:nsfc": "node scripts/validate-pack.mjs packs/pack-cn-nsfc-form",
+    "validate:archive": "node scripts/validate-pack.mjs packs/pack-cn-archive",
+    "validate:all": "npm run validate:nsfc && npm run validate:archive",
+    "checksums:update": "node scripts/update-checksums.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
