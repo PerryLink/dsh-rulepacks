@@ -14,8 +14,16 @@
         "kind": "institutional-configuration",
         "paraphrase": "归档文件目录需按本单位审定的著录栏目逐件填报，必填范围由使用方自行配置。"
       },
-      "params": { "requiredFields": [] },
-      "evidenceAnchor": { "fileRole": "archive-register", "locateBy": ["row", "column"] },
+      "params": {
+        "requiredFields": []
+      },
+      "evidenceAnchor": {
+        "fileRole": "archive-register",
+        "locateBy": [
+          "row",
+          "column"
+        ]
+      },
       "literalDiffTemplate": "第 {{row}} 行缺少本机构配置的著录栏「{{column}}」（仅核对是否为空，不判断准确性）。",
       "note": "requiredFields 出厂为空，未配置进 skipped。"
     },
@@ -31,9 +39,21 @@
         "kind": "derived-from-principle",
         "paraphrase": "档号编制遵循唯一性等基本原则，同一登记表内重复档号需人工复核。"
       },
-      "exceptionLogic": { "paramEq": { "key": "allowDuplicateCrossVolume", "value": true } },
+      "exceptionLogic": {
+        "paramEq": {
+          "key": "allowDuplicateCrossVolume",
+          "value": true
+        }
+      },
       "params": {},
-      "evidenceAnchor": { "fileRole": "archive-register", "locateBy": ["row", "column", "rawValue"] },
+      "evidenceAnchor": {
+        "fileRole": "archive-register",
+        "locateBy": [
+          "row",
+          "column",
+          "rawValue"
+        ]
+      },
       "literalDiffTemplate": "第 {{row}} 行档号「{{rawValue}}」与第 {{dupRow}} 行规范化后重复，请档案员核对登记台账。",
       "note": "比较时忽略空白字符，封顶 warn。"
     },
@@ -49,8 +69,16 @@
         "kind": "institutional-configuration",
         "excerpt": "机关文书档案的保管期限定为永久、定期两种。定期一般分为30年、10年。"
       },
-      "params": { "retentionTerms": [] },
-      "evidenceAnchor": { "fileRole": "archive-register", "locateBy": ["row", "rawValue"] },
+      "params": {
+        "retentionTerms": []
+      },
+      "evidenceAnchor": {
+        "fileRole": "archive-register",
+        "locateBy": [
+          "row",
+          "rawValue"
+        ]
+      },
       "literalDiffTemplate": "第 {{row}} 行保管期限「{{rawValue}}」不在本机构配置清单内（企业高于最低期限不判错，绝不代单位划定保管期限）。",
       "note": "retentionTerms 出厂为空，未配置进 skipped。"
     },
@@ -66,9 +94,22 @@
         "kind": "derived-from-principle",
         "paraphrase": "件号为最低一级类目内单件归档文件的排列顺序号，缺号或重复需人工核对是否漏登记。"
       },
-      "exceptionLogic": { "paramEq": { "key": "checkSequence", "value": false } },
-      "params": { "checkSequence": true },
-      "evidenceAnchor": { "fileRole": "archive-register", "locateBy": ["row", "itemNo"] },
+      "exceptionLogic": {
+        "paramEq": {
+          "key": "checkSequence",
+          "value": false
+        }
+      },
+      "params": {
+        "checkSequence": true
+      },
+      "evidenceAnchor": {
+        "fileRole": "archive-register",
+        "locateBy": [
+          "row",
+          "itemNo"
+        ]
+      },
       "literalDiffTemplate": "纯数字件号「{{itemNo}}」出现重复或跳号，请人工核对是否漏登或预留未用。",
       "note": "仅对纯数字件号做连续性核对，封顶 warn。"
     },
@@ -85,7 +126,13 @@
         "paraphrase": "归档文件在最低一级类目内需按时间结合事由排列，形成日期需可解析并与年度核对。"
       },
       "params": {},
-      "evidenceAnchor": { "fileRole": "archive-register", "locateBy": ["row", "formedAt"] },
+      "evidenceAnchor": {
+        "fileRole": "archive-register",
+        "locateBy": [
+          "row",
+          "formedAt"
+        ]
+      },
       "literalDiffTemplate": "第 {{row}} 行形成日期「{{formedAt}}」无法解析或与登记年度不一致（允许跨年度归档，仅作提示）。",
       "note": "不判断文件应归入哪一年，封顶 warn。"
     },
@@ -101,9 +148,21 @@
         "kind": "derived-from-principle",
         "paraphrase": "三级分类方法以年度为关键维度，登记表头缺失全宗或年度会导致年度核对无法执行。"
       },
-      "exceptionLogic": { "paramEq": { "key": "requireHeader", "value": false } },
-      "params": { "requireHeader": true },
-      "evidenceAnchor": { "fileRole": "archive-register", "locateBy": ["headerField"] },
+      "exceptionLogic": {
+        "paramEq": {
+          "key": "requireHeader",
+          "value": false
+        }
+      },
+      "params": {
+        "requireHeader": true
+      },
+      "evidenceAnchor": {
+        "fileRole": "archive-register",
+        "locateBy": [
+          "headerField"
+        ]
+      },
       "literalDiffTemplate": "登记表表头缺少「{{headerField}}」声明，按年度核对将无法可靠执行。",
       "note": "封顶 warn。"
     },
@@ -119,8 +178,18 @@
         "kind": "institutional-configuration",
         "excerpt": "属于中央级和省级、设区的市级国家档案馆接收范围的档案，移交单位应当自档案形成之日起满二十年即向有关的国家档案馆移交。属于县级国家档案馆接收范围的档案，移交单位应当自档案形成之日起满十年即向有关的国家档案馆移交。"
       },
-      "params": { "transferAfterYears": 0, "requireFormedAt": false },
-      "evidenceAnchor": { "fileRole": "archive-register", "locateBy": ["row", "formedAt", "dueYear"] },
+      "params": {
+        "transferAfterYears": 0,
+        "requireFormedAt": false
+      },
+      "evidenceAnchor": {
+        "fileRole": "archive-register",
+        "locateBy": [
+          "row",
+          "formedAt",
+          "dueYear"
+        ]
+      },
       "literalDiffTemplate": "第 {{row}} 行按配置年限 {{transferAfterYears}} 年推算已届满（到期年度 {{dueYear}}），仅作到期提示，不判断是否应提前或延期移交。",
       "note": "transferAfterYears=0 时进 skipped；20年/10年年限仅出自《实施条例》第二十条第二款，不出自《档案法》第十五条。"
     },
@@ -136,8 +205,20 @@
         "kind": "derived-from-principle",
         "paraphrase": "文书类电子档案归档封装包须包含必要的题名、档号、形成日期与载体元数据字段。"
       },
-      "params": { "requiredMetadataKeys": ["档号", "题名", "形成日期"] },
-      "evidenceAnchor": { "fileRole": "electronic-archive-metadata", "locateBy": ["recordId", "missingKey"] },
+      "params": {
+        "requiredMetadataKeys": [
+          "档号",
+          "题名",
+          "形成日期"
+        ]
+      },
+      "evidenceAnchor": {
+        "fileRole": "electronic-archive-metadata",
+        "locateBy": [
+          "recordId",
+          "missingKey"
+        ]
+      },
       "literalDiffTemplate": "电子档案记录「{{recordId}}」缺少基础元数据键「{{missingKey}}」。",
       "note": "仅覆盖纯文本元数据表可确定的字段存在性检查。"
     },
@@ -146,7 +227,9 @@
       "title": "文书类电子档案原件哈希一致性校验（需 hash_sha256 能力）",
       "severity": "warn",
       "checkMode": "deterministic",
-      "requiredCapabilities": ["hash_sha256"],
+      "requiredCapabilities": [
+        "hash_sha256"
+      ],
       "basis": {
         "sourceId": "dat-70-2018",
         "clause": "真实性检测-固化信息",
@@ -154,7 +237,14 @@
         "paraphrase": "归档电子文件需通过摘要算法比对固化信息以确认传输与存储未发生比特篡改。"
       },
       "params": {},
-      "evidenceAnchor": { "fileRole": "electronic-archive-package", "locateBy": ["filePath", "expectedHash", "actualHash"] },
+      "evidenceAnchor": {
+        "fileRole": "electronic-archive-package",
+        "locateBy": [
+          "filePath",
+          "expectedHash",
+          "actualHash"
+        ]
+      },
       "literalDiffTemplate": "文件「{{filePath}}」摘要不一致（期望 {{expectedHash}}，实测 {{actualHash}}）；缺 hash_sha256 能力时输出 SKIPPED_UNSUPPORTED。",
       "note": "严禁在无法计算真实文件哈希时静默通过。"
     },
@@ -163,7 +253,11 @@
       "title": "文书类电子档案封装结构与电子签名验证（需二进制能力）",
       "severity": "warn",
       "checkMode": "deterministic",
-      "requiredCapabilities": ["ofd_parse", "signature_verify", "av_scan"],
+      "requiredCapabilities": [
+        "ofd_parse",
+        "signature_verify",
+        "av_scan"
+      ],
       "basis": {
         "sourceId": "dat-70-2018",
         "clause": "四性检测-真实性与安全性",
@@ -171,9 +265,143 @@
         "paraphrase": "归档电子文件需校验 OFD/PDF 封装结构、电子签章有效性与病毒安全状态，纯文本宿主缺能力时诚实跳过。"
       },
       "params": {},
-      "evidenceAnchor": { "fileRole": "electronic-archive-package", "locateBy": ["filePath", "capability"] },
+      "evidenceAnchor": {
+        "fileRole": "electronic-archive-package",
+        "locateBy": [
+          "filePath",
+          "capability"
+        ]
+      },
       "literalDiffTemplate": "电子档案包「{{filePath}}」未能通过 {{capability}} 检测；宿主缺对应能力时输出 SKIPPED_UNSUPPORTED。",
       "note": "诚实标注二进制能力边界。"
+    },
+    {
+      "id": "AR-011",
+      "title": "电子档案目录记录数与封装文件数应一致（DA/T 70—2018 完整性）",
+      "severity": "warn",
+      "checkMode": "deterministic",
+      "requiredCapabilities": [],
+      "basis": {
+        "sourceId": "dat-70-2018",
+        "clause": "完整性检测-数量核对",
+        "kind": "derived-from-principle",
+        "paraphrase": "归档交接清册中登记的电子文件总件数与实有文件清单条目数应保持一致，防止漏传或孤立文件。"
+      },
+      "params": {},
+      "evidenceAnchor": {
+        "fileRole": "electronic-archive-manifest",
+        "locateBy": [
+          "declaredCount",
+          "actualCount"
+        ]
+      },
+      "literalDiffTemplate": "清册声明件数（{{declaredCount}}）与文件清单实有条目数（{{actualCount}}）不一致，请人工核对交接包完整性。",
+      "note": "纯文本清单确定性计数比对，封顶 warn。"
+    },
+    {
+      "id": "AR-012",
+      "title": "电子文件格式应属于本机构允许的长期保存格式白名单",
+      "severity": "info",
+      "checkMode": "deterministic",
+      "requiredCapabilities": [],
+      "basis": {
+        "sourceId": "dat-70-2018",
+        "clause": "可用性检测-文件格式",
+        "kind": "institutional-configuration",
+        "paraphrase": "文书类电子档案长期保存通常要求采用版式或通用开放格式，具体允许扩展名由本单位按归档制度配置。"
+      },
+      "params": {
+        "allowedExtensions": []
+      },
+      "evidenceAnchor": {
+        "fileRole": "electronic-archive-manifest",
+        "locateBy": [
+          "filePath",
+          "extension"
+        ]
+      },
+      "literalDiffTemplate": "文件「{{filePath}}」扩展名「{{extension}}」不在本机构配置白名单内（allowedExtensions 留空时进 skipped）。",
+      "note": "机构配置型封顶 info。"
+    },
+    {
+      "id": "AR-013",
+      "title": "归档电子文件元数据中的文件名应与实际相对路径一致",
+      "severity": "warn",
+      "checkMode": "deterministic",
+      "requiredCapabilities": [],
+      "basis": {
+        "sourceId": "dat-70-2018",
+        "clause": "真实性检测-元数据与实体关联",
+        "kind": "derived-from-principle",
+        "paraphrase": "电子档案元数据中登记的文件名或路径指针应能在同批次文件清单中精确找到对应实体，避免断链。"
+      },
+      "params": {},
+      "evidenceAnchor": {
+        "fileRole": "electronic-archive-metadata",
+        "locateBy": [
+          "recordId",
+          "referencedPath"
+        ]
+      },
+      "literalDiffTemplate": "元数据记录「{{recordId}}」引用的路径「{{referencedPath}}」在文件清单中不存在，请核对命名或路径映射。",
+      "note": "不依赖二进制读取，纯文本指针核验。"
+    },
+    {
+      "id": "AR-014",
+      "title": "PDF 电子档案基础元数据完整性核查（需 pdf_metadata 能力）",
+      "severity": "info",
+      "checkMode": "deterministic",
+      "requiredCapabilities": [
+        "pdf_metadata"
+      ],
+      "basis": {
+        "sourceId": "dat-70-2018",
+        "clause": "可用性检测-版式文件属性",
+        "kind": "derived-from-principle",
+        "paraphrase": "归档 PDF 文件需可读取基础属性且未设置限制长期保存读取的口令加密，缺能力时诚实跳过。"
+      },
+      "params": {},
+      "evidenceAnchor": {
+        "fileRole": "electronic-archive-package",
+        "locateBy": [
+          "filePath",
+          "property"
+        ]
+      },
+      "literalDiffTemplate": "PDF 文件「{{filePath}}」属性核查未通过（{{property}}）；宿主缺 pdf_metadata 能力时输出 SKIPPED_UNSUPPORTED。",
+      "note": "严禁无 pdf_metadata 能力时输出假通过。"
+    },
+    {
+      "id": "AR-015",
+      "title": "企业档案保管期限标注提示（区分机关与企业规范适用范围）",
+      "severity": "info",
+      "checkMode": "deterministic",
+      "requiredCapabilities": [],
+      "basis": {
+        "sourceId": "saac-order-10",
+        "clause": "第七条",
+        "kind": "institutional-configuration",
+        "excerpt": "企业管理类档案的保管期限分为永久、定期两种，定期一般分为30年、10年。"
+      },
+      "exceptionLogic": {
+        "paramEq": {
+          "key": "orgType",
+          "value": "government_agency"
+        }
+      },
+      "params": {
+        "orgType": "",
+        "enterpriseRetentionTerms": []
+      },
+      "evidenceAnchor": {
+        "fileRole": "archive-register",
+        "locateBy": [
+          "row",
+          "rawValue"
+        ]
+      },
+      "literalDiffTemplate": "第 {{row}} 行企业归档记录保管期限「{{rawValue}}」不在配置清单内（orgType 为 government_agency 或参数留空时跳过）。",
+      "note": "仅作字面差异提示，不替代企业依法自主确定高于最低标准的保管期限。"
     }
   ]
 }

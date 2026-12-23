@@ -10,8 +10,24 @@
   "license": "Apache-2.0",
   "executable": false,
   "containsClassifiedMaterial": false,
+  "evalContract": {
+    "schema": "rulepack-eval/1",
+    "advisoryOnly": true,
+    "inputSchemaRef": "../../spec/rulepack-rules.schema.json",
+    "outputSchemaRef": "../../../strategy-2027/research-provenance-v0.1/delivery-dossier-rep-v1.schema.json",
+    "gradingMode": "deterministic_diff",
+    "fixtureSuiteRef": "fixtures",
+    "maxRecommendedAttempts": 3,
+    "exceptionCodes": [
+      "NO_TESTS_FOUND",
+      "TOOL_MISSING",
+      "TIMEOUT",
+      "SKIPPED_UNSUPPORTED",
+      "CONFIG_MISSING"
+    ]
+  },
   "checksums": {
     "sources/sources.json": "sha256:dcbe8e5a15e22abcf64376c7418d0231cee4d37807966b0f26a431c922613073",
-    "rules/core.json": "sha256:fbd986d9bee598e1e71813a09a6e629754b8670365f2d94ee261956c945620b9"
+    "rules/core.json": "sha256:e8d7b9ec4fee0669a3200b0b0528e2aeae58a0bc1d0d99ac8c8b428483f86282"
   }
 }

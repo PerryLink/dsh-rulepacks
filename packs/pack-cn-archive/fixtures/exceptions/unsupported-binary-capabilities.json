@@ -1,0 +1,24 @@
+{
+  "synthetic": true,
+  "fixtureId": "archive-exc-unsupported-binary-and-agency-skip",
+  "description": "Synthetic exception fixture: verifies SKIPPED_UNSUPPORTED for AR-009/AR-010/AR-014 when host lacks binary capabilities, and structured exception skip for AR-015 when orgType=government_agency.",
+  "hostCapabilities": [],
+  "params": {
+    "orgType": "government_agency",
+    "allowedExtensions": []
+  },
+  "input": {
+    "fileRole": "electronic-archive-package",
+    "declaredCount": 1,
+    "files": [
+      { "path": "2026-0001.pdf", "extension": ".pdf" }
+    ]
+  },
+  "expectedStatuses": [
+    { "ruleId": "AR-009", "status": "SKIPPED_UNSUPPORTED", "missingCapability": "hash_sha256" },
+    { "ruleId": "AR-010", "status": "SKIPPED_UNSUPPORTED", "missingCapabilities": ["ofd_parse", "signature_verify", "av_scan"] },
+    { "ruleId": "AR-012", "status": "skipped_unconfigured" },
+    { "ruleId": "AR-014", "status": "SKIPPED_UNSUPPORTED", "missingCapability": "pdf_metadata" },
+    { "ruleId": "AR-015", "status": "skipped_by_exception" }
+  ]
+}
