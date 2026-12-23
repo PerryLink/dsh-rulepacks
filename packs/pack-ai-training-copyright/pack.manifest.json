@@ -12,6 +12,22 @@
   "executable": false,
   "containsClassifiedMaterial": false,
   "disclaimer": "仅作模型训练数据集溯源、许可证冲突、署名义务与合规清点辅助，不构成正式法律意见；中国现行《著作权法》无广义法定文本与数据挖掘（TDM）例外，商用前请结合具体语料来源完成法务复核。",
+  "evalContract": {
+    "schema": "rulepack-eval/1",
+    "advisoryOnly": true,
+    "inputSchemaRef": "../../spec/rulepack-rules.schema.json",
+    "outputSchemaRef": "../../../strategy-2027/research-provenance-v0.1/delivery-dossier-rep-v1.schema.json",
+    "gradingMode": "deterministic_diff",
+    "fixtureSuiteRef": "fixtures",
+    "maxRecommendedAttempts": 3,
+    "exceptionCodes": [
+      "NO_TESTS_FOUND",
+      "TOOL_MISSING",
+      "TIMEOUT",
+      "SKIPPED_UNSUPPORTED",
+      "CONFIG_MISSING"
+    ]
+  },
   "checksums": {
     "sources/sources.json": "sha256:9eadb42c61df463035cd9e70e7c472889921047190fb724e50d1a839ec7cfac5",
     "rules/core.json": "sha256:6f8e47a71567af4c05c4ee86e332b1210e662751814ff30ffb4e5c74ba4c9aee"

@@ -1,0 +1,19 @@
+{
+  "synthetic": true,
+  "fixtureId": "tt-exc-missing-stance-and-archetype-filter",
+  "description": "Synthetic exception fixture: verifies CONFIG_MISSING when contract archetype/stance parameters are absent, and archetype scoping so LICENSE-only rules (TT-009..TT-012) do not fire on CO_DEV drafts.",
+  "hostCapabilities": [],
+  "params": {
+    "archetype": "CO_DEV",
+    "stance": null
+  },
+  "input": {
+    "fileRole": "contract-draft",
+    "sections": ["背景知识产权", "前景知识产权归属"]
+  },
+  "expectedStatuses": [
+    { "ruleId": "TT-008", "status": "CONFIG_MISSING", "missingParam": "stance" },
+    { "ruleId": "TT-009", "status": "skipped_by_archetype" },
+    { "ruleId": "TT-010", "status": "skipped_by_archetype" }
+  ]
+}

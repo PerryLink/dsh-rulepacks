@@ -1,0 +1,18 @@
+{
+  "synthetic": true,
+  "fixtureId": "dlp-exc-unsupported-ooxml-and-synthetic-id-skip",
+  "description": "Synthetic exception fixture: verifies SKIPPED_UNSUPPORTED for DLP-010/DLP-011 on text-only hosts without docx_properties capability, and structured exception skip for DLP-002 when allowSyntheticFixtures=true.",
+  "hostCapabilities": [],
+  "params": {
+    "allowSyntheticFixtures": true
+  },
+  "input": {
+    "fileRole": "local-text-or-doc",
+    "content": "Synthetic test record with placeholder fixture flag enabled."
+  },
+  "expectedStatuses": [
+    { "ruleId": "DLP-002", "status": "skipped_by_exception" },
+    { "ruleId": "DLP-010", "status": "SKIPPED_UNSUPPORTED", "missingCapability": "docx_properties" },
+    { "ruleId": "DLP-011", "status": "SKIPPED_UNSUPPORTED", "missingCapability": "docx_properties" }
+  ]
+}

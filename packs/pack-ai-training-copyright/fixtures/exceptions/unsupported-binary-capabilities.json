@@ -1,0 +1,23 @@
+{
+  "synthetic": true,
+  "fixtureId": "ai-cr-exc-noncommercial-nonsynthetic-skip",
+  "description": "Synthetic exception fixture: verifies structured exception skips for AI-CR-003 (commercialUse=false), AI-CR-007 (containsHumanBiometrics=false), and AI-CR-008/AI-CR-009 (isSynthetic=false).",
+  "hostCapabilities": [],
+  "params": {
+    "commercialUse": false,
+    "containsHumanBiometrics": false,
+    "isSynthetic": false
+  },
+  "input": {
+    "fileRole": "dataset-metadata",
+    "datasetId": "synthetic-academic-corpus-01",
+    "license": "CC-BY-NC-4.0",
+    "modality": "text"
+  },
+  "expectedStatuses": [
+    { "ruleId": "AI-CR-003", "status": "skipped_by_exception" },
+    { "ruleId": "AI-CR-007", "status": "skipped_by_exception" },
+    { "ruleId": "AI-CR-008", "status": "skipped_by_exception" },
+    { "ruleId": "AI-CR-009", "status": "skipped_by_exception" }
+  ]
+}

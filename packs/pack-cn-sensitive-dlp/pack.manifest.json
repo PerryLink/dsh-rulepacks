@@ -11,6 +11,22 @@
   "executable": false,
   "containsClassifiedMaterial": false,
   "disclaimer": "仅作本地涉敏自检与脱敏初筛辅助，非涉密合规或脱密工具。如检出国家秘密标识，请立即断网并按《保守国家秘密法》向单位保密办报告。",
+  "evalContract": {
+    "schema": "rulepack-eval/1",
+    "advisoryOnly": true,
+    "inputSchemaRef": "../../spec/rulepack-rules.schema.json",
+    "outputSchemaRef": "../../../strategy-2027/research-provenance-v0.1/delivery-dossier-rep-v1.schema.json",
+    "gradingMode": "deterministic_diff",
+    "fixtureSuiteRef": "fixtures",
+    "maxRecommendedAttempts": 3,
+    "exceptionCodes": [
+      "NO_TESTS_FOUND",
+      "TOOL_MISSING",
+      "TIMEOUT",
+      "SKIPPED_UNSUPPORTED",
+      "CONFIG_MISSING"
+    ]
+  },
   "checksums": {
     "sources/sources.json": "sha256:98aa125aaeaa7757d58287360e8ba3cf82c64e0d7764e921cf59dbd5a35c4ad1",
     "rules/core.json": "sha256:8ca14dd077650e3fc30a38b60c3ff50673abd4bce34ae760268f31203c148641"
