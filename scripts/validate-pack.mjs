@@ -4,6 +4,7 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 const FORBIDDEN_EXTS = new Set(['.js', '.mjs', '.cjs', '.ts', '.mts', '.py', '.sh', '.ps1', '.bat', '.cmd', '.exe']);
 const ALLOWED_CAPS = new Set([
@@ -15,6 +16,95 @@ const ALLOWED_CAPS = new Set([
   'docx_properties',
 ]);
 const ALLOWED_COND_KEYS = new Set(['paramEq', 'paramIn', 'allOf', 'anyOf', 'not']);
+
+/**
+ * Static ReDoS lint (RF-012): validates regex syntax and rejects classic
+ * catastrophic-backtracking constructs (nested quantifiers, quantified
+ * identical alternations, quantified backreferences).
+ * @param {string} pattern
+ * @returns {string[]} list of violation reasons (empty if safe)
+ */
+export function checkRegexReDoS(pattern) {
+  const issues = [];
+  if (typeof pattern !== 'string' || pattern.length === 0) {
+    issues.push('regex pattern must be a non-empty string');
+    return issues;
+  }
+  try {
+    // eslint-disable-next-line no-new
+    new RegExp(pattern, 'u');
+  } catch (err) {
+    issues.push(`invalid regex syntax: ${err instanceof Error ? err.message : String(err)}`);
+    return issues;
+  }
+
+  // Strip escaped characters and character classes to inspect group/quantifier structure
+  let stripped = '';
+  let inClass = false;
+  for (let i = 0; i < pattern.length; i += 1) {
+    const ch = pattern[i];
+    if (ch === '\\') {
+      i += 1;
+      stripped += 'a';
+      continue;
+    }
+    if (ch === '[' && !inClass) {
+      inClass = true;
+      stripped += 'a';
+      continue;
+    }
+    if (ch === ']' && inClass) {
+      inClass = false;
+      continue;
+    }
+    if (!inClass) stripped += ch;
+  }
+
+  // 1. Nested quantifiers: a group containing +, *, or {m,} followed by +, *, or {m,}
+  const stack = [];
+  for (let i = 0; i < stripped.length; i += 1) {
+    const ch = stripped[i];
+    if (ch === '(') {
+      stack.push({ start: i, hasInnerQuantifier: false });
+    } else if (ch === ')' && stack.length > 0) {
+      const group = stack.pop();
+      const after = stripped.slice(i + 1);
+      const outerQuant = /^(?:[+*]|\{\d+,\d*\})/.test(after);
+      if (group.hasInnerQuantifier && outerQuant) {
+        issues.push('nested quantifier detected (catastrophic backtracking / ReDoS risk)');
+      }
+      if (stack.length > 0 && (group.hasInnerQuantifier || outerQuant)) {
+        stack[stack.length - 1].hasInnerQuantifier = true;
+      }
+      // 2. Quantified duplicate alternation inside a simple group e.g. (a|a)+
+      if (outerQuant) {
+        const inner = stripped.slice(group.start + 1, i).replace(/^\?(?::|<=|<!|=|!)/, '');
+        if (!inner.includes('(') && inner.includes('|')) {
+          const alts = inner.split('|');
+          if (new Set(alts).size < alts.length) {
+            issues.push('quantified duplicate alternation detected (ReDoS risk)');
+          }
+        }
+      }
+    } else if (stack.length > 0) {
+      if (ch === '+' || ch === '*') {
+        stack[stack.length - 1].hasInnerQuantifier = true;
+      } else if (ch === '{') {
+        const rest = stripped.slice(i);
+        if (/^\{\d+,\d*\}/.test(rest)) {
+          stack[stack.length - 1].hasInnerQuantifier = true;
+        }
+      }
+    }
+  }
+
+  // 3. Quantified backreference e.g. (\w+)\1+
+  if (/\\[1-9](?:[+*]|\{\d+,\d*\})/.test(pattern)) {
+    issues.push('quantified backreference detected (ReDoS risk)');
+  }
+
+  return issues;
+}
 
 function walkFiles(dir, out = []) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -189,6 +279,21 @@ function main() {
     for (const cap of r.requiredCapabilities || []) {
       if (!ALLOWED_CAPS.has(cap)) errors.push(`[RF-010] ${r.id}: unknown capability ${cap}`);
     }
+
+    // RF-012 static ReDoS lint on declared regex patterns
+    const candidatePatterns = [];
+    if (typeof r.pattern === 'string') candidatePatterns.push(r.pattern);
+    if (typeof r.params?.pattern === 'string') candidatePatterns.push(r.params.pattern);
+    if (Array.isArray(r.params?.patterns)) {
+      for (const p of r.params.patterns) {
+        if (typeof p === 'string') candidatePatterns.push(p);
+      }
+    }
+    for (const pat of candidatePatterns) {
+      for (const reason of checkRegexReDoS(pat)) {
+        errors.push(`[RF-012] ${r.id}: ${reason} (pattern=${JSON.stringify(pat)})`);
+      }
+    }
   }
 
   // Fixtures presence check
@@ -207,4 +312,6 @@ function main() {
   console.log(`OK ${manifest.packId}@${manifest.version}: ${seenIds.size} rules, ${sourceMap.size} sources, 0 errors, ${warnings.length} warnings`);
 }
 
-main();
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  main();
+}
