@@ -10,6 +10,10 @@
   "license": "Apache-2.0",
   "executable": false,
   "containsClassifiedMaterial": false,
+  "effectiveFrom": "2026-01-01",
+  "asOfDate": "2026-12-25",
+  "sourceSha256": "sha256:eba4f4e87b1e9b4b4ebd748c4343d0cdabd0a8344ac59feb14f7902cb978c021",
+  "volatility": "medium",
   "evalContract": {
     "schema": "rulepack-eval/1",
     "advisoryOnly": true,
